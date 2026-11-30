@@ -113,9 +113,12 @@ def main():
     if os.path.exists(OUT):
         data = json.load(open(OUT, encoding="utf-8"))
         existing = {p["id"]: p for p in data.get("posts", [])}
+        before = json.dumps(data.get("posts", []), sort_keys=True)
     else:
-        data = {}
+        data, before = {}, None
     for p in raw:
+        if "metrics_updated_at" not in p:
+            continue  # post amorce rangé par run_x_sync.py, pas lu sur l'API
         new = convert(p)
         existing[new["id"]] = {**existing.get(new["id"], {}), **new}
     posts = list(existing.values())
@@ -123,6 +126,9 @@ def main():
         p["text"] = html.unescape(p["text"])
     group_threads(posts)
     posts.sort(key=_order, reverse=True)
+    if json.dumps(posts, sort_keys=True) == before:
+        print(f"Aucun changement ({len(posts)} posts) : {OUT} reste tel quel.")
+        return
     data["updated"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     accounts = data.get("accounts", {})
     accounts["x"] = {"handle": HANDLE, "url": f"https://x.com/{HANDLE}"}
