@@ -152,6 +152,9 @@ func (s *ArticleService) RefreshCache() error {
 }
 
 func (s *ArticleService) parseArticle(slug string, content []byte) (models.Article, error) {
+	// Windows checkouts (core.autocrlf) give CRLF files: render them like the LF ones.
+	content = bytes.ReplaceAll(content, []byte("\r\n"), []byte("\n"))
+
 	var buf bytes.Buffer
 	ctx := parser.NewContext()
 
