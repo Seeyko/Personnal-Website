@@ -2,6 +2,7 @@
 // Replaces the nginx frontend + Go backend that ran on Dokploy (see docs/superpowers/plans/2026-12-06-migration-cloudflare.md).
 import { getArticleHandler, handleAdmin, listArticles, notFound, refreshCache, serveImage, unlockArticle } from './api';
 import { json, type Env } from './env';
+import { handleInboundMail } from './mail';
 import { serveBlogPage, serveRobots, serveSitemap } from './ssr';
 import { getXeet } from './xeet';
 
@@ -57,6 +58,7 @@ async function api(req: Request, env: Env, ctx: ExecutionContext, path: string):
   if (m === 'GET' && (mm = /^\/articles\/([^/]+)\/image\/([^/]+)$/.exec(sub))) return serveImage(req, env, decodeURIComponent(mm[1]), decodeURIComponent(mm[2]));
   if (m === 'POST' && (mm = /^\/articles\/([^/]+)\/unlock$/.exec(sub))) return unlockArticle(req, env, ctx, decodeURIComponent(mm[1]));
   if (m === 'POST' && sub === '/refresh') return refreshCache();
+  if (m === 'POST' && sub === '/inbound/email') return handleInboundMail(req, env);
   if (m === 'GET' && (mm = /^\/xeet\/([^/]+)$/.exec(sub))) return getXeet(env, ctx, decodeURIComponent(mm[1]));
   if (env.ADMIN_SECRET_PATH && (sub === admin || sub.startsWith(admin + '/'))) return handleAdmin(req, env, sub.slice(admin.length));
   return notFound(path);
