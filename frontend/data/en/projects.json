@@ -39,40 +39,17 @@
       "/assets/ciboulot-systeme.webp",
       "/assets/ciboulot-popote.webp",
       "/assets/ciboulot-marmotti.webp",
-      "/assets/ciboulot-meli.webp"
+      "/assets/ciboulot-meli.webp",
+      "/assets/ciboulot-popote-avis.webp",
+      "/assets/ciboulot-marmotti-liste.webp",
+      "/assets/ciboulot-meli-semaine.webp"
     ],
     "tags": [
       "AI",
       "SwiftUI",
       "Bun",
       "MCP"
-    ],
-    "themeImages": {
-      "default": [
-        "/assets/projects/default/ciboulot-1.webp",
-        "/assets/projects/default/ciboulot-2.webp",
-        "/assets/projects/default/ciboulot-3.webp",
-        "/assets/projects/default/ciboulot-4.webp"
-      ],
-      "terminal": [
-        "/assets/projects/terminal/ciboulot-1.webp",
-        "/assets/projects/terminal/ciboulot-2.webp",
-        "/assets/projects/terminal/ciboulot-3.webp",
-        "/assets/projects/terminal/ciboulot-4.webp"
-      ],
-      "blueprint": [
-        "/assets/projects/blueprint/ciboulot-1.webp",
-        "/assets/projects/blueprint/ciboulot-2.webp",
-        "/assets/projects/blueprint/ciboulot-3.webp",
-        "/assets/projects/blueprint/ciboulot-4.webp"
-      ],
-      "retro90s": [
-        "/assets/projects/retro90s/ciboulot-1.webp",
-        "/assets/projects/retro90s/ciboulot-2.webp",
-        "/assets/projects/retro90s/ciboulot-3.webp",
-        "/assets/projects/retro90s/ciboulot-4.webp"
-      ]
-    }
+    ]
   },
   {
     "id": "my-little-garden",
@@ -82,32 +59,15 @@
     "url": "https://mylittlegarden.tomandrieu.com",
     "images": [
       "/assets/my-little-garden-jardin.webp",
-      "/assets/my-little-garden-exercices.webp"
+      "/assets/my-little-garden-app-en.webp",
+      "/assets/my-little-garden-grenouille-en.webp"
     ],
     "tags": [
       "SwiftUI",
       "iOS",
       "Health",
       "Watercolour"
-    ],
-    "themeImages": {
-      "default": [
-        "/assets/projects/default/my-little-garden-1.webp",
-        "/assets/projects/default/my-little-garden-2.webp"
-      ],
-      "terminal": [
-        "/assets/projects/terminal/my-little-garden-1.webp",
-        "/assets/projects/terminal/my-little-garden-2.webp"
-      ],
-      "blueprint": [
-        "/assets/projects/blueprint/my-little-garden-1.webp",
-        "/assets/projects/blueprint/my-little-garden-2.webp"
-      ],
-      "retro90s": [
-        "/assets/projects/retro90s/my-little-garden-1.webp",
-        "/assets/projects/retro90s/my-little-garden-2.webp"
-      ]
-    }
+    ]
   },
   {
     "id": "skoolbook",
