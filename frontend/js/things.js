@@ -55,9 +55,25 @@
     };
     const catLabel = id => data.categories.find(c => c.id === id)?.label || id;
 
-    function visual(item) {
+    // Grid stickers show at ~190px: serve the 240/400 variants made by
+    // tools/responsive-images/make_variants.py (assets/responsive/things/{id}-{w}.webp),
+    // the 800px original only in the bigger detail sheet. The sheen mask reuses the
+    // small file so it costs no extra download.
+    const small = (src, w) => /^\/assets\/things\/[^/]+\.webp$/.test(src)
+        ? src.replace(/^\/assets\/(.+)\.webp$/, `/assets/responsive/$1-${w}.webp`) : null;
+    function stickerImg(src, sheet) {
+        const s240 = small(src, 240), s400 = small(src, 400);
+        if (sheet || !s240) return { mask: src, img: `<img src="${esc(src)}" width="800" height="600" alt="" loading="lazy" decoding="async">` };
+        return {
+            mask: s240,
+            img: `<img src="${esc(s400)}" srcset="${esc(s240)} 240w, ${esc(s400)} 400w, ${esc(src)} 800w" sizes="(max-width: 640px) 45vw, 200px" width="800" height="600" alt="" loading="lazy" decoding="async">`
+        };
+    }
+
+    function visual(item, sheet = false) {
+        const st = item.image && stickerImg(item.image, sheet);
         return item.image
-            ? `<span class="thing-sticker${item.anim ? ' has-anim' : ''}" style="--st-img: url('${esc(item.image)}')"><img src="${esc(item.image)}" alt="" loading="lazy" decoding="async">${item.anim
+            ? `<span class="thing-sticker${item.anim ? ' has-anim' : ''}" style="--st-img: url('${esc(st.mask)}')">${st.img}${item.anim
                 ? `<span class="thing-anim" aria-hidden="true" style="--anim: url('${esc(item.anim)}'); --frames: ${Number(item.animFrames) || 10}"></span>` : ''}</span>`
             : `<span class="thing-mono" aria-hidden="true">${esc(item.mono || monogram(item.name))}</span>`;
     }
@@ -272,7 +288,7 @@
         const sheet = els.sheet;
         sheet.style.setProperty('--hue', hueFor(item.category));
         // a sprite animation (looped below) wins over the 3D viewer
-        $('#things-sheet-visual').innerHTML = item.model && !item.anim ? modelViewer(item) : visual(item);
+        $('#things-sheet-visual').innerHTML = item.model && !item.anim ? modelViewer(item) : visual(item, true);
         $('#things-sheet-meta').textContent = [item.brand, catLabel(item.category), item.since,
             item.retired && tr('retired', 'Plus utilisé')]
             .filter(Boolean).join(' · ');
