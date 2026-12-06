@@ -149,7 +149,7 @@ Articles are bundled at build time: publishing an article means pushing it to `b
 
 ## Deployment
 
-Pushing to `main` deploys through `.github/workflows/deploy-cloudflare.yml` (needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets). By hand:
+Pushing to `main` deploys through `.github/workflows/deploy-cloudflare.yml` (needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets of the `production` GitHub environment). By hand:
 
 ```bash
 cd cloudflare
