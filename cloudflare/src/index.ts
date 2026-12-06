@@ -11,7 +11,7 @@ const ADMIN_PAGE_HEADERS = {
   'Referrer-Policy': 'no-referrer',
   'X-Frame-Options': 'DENY',
 };
-const LONG_CACHE = /\.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2)$/i;
+const LONG_CACHE = /\.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|webp|avif)$/i;
 
 function allowedOrigins(env: Env): string[] {
   return ['http://localhost:8000', 'http://localhost:3000', env.FRONTEND_URL].filter(Boolean);
