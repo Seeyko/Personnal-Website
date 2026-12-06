@@ -23,6 +23,8 @@ COPY frontend/blog.html /usr/share/nginx/html/
 COPY frontend/things.html /usr/share/nginx/html/
 COPY frontend/content.html /usr/share/nginx/html/
 COPY frontend/admin.html /usr/share/nginx/html/
+COPY frontend/robots.txt /usr/share/nginx/html/
+COPY frontend/sitemap.xml /usr/share/nginx/html/
 COPY frontend/experiments/ /usr/share/nginx/html/experiments/
 
 # Copy config template and generate config.js with environment variables

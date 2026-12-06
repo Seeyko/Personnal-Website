@@ -322,6 +322,8 @@ func (h *SSRHandler) ServeSitemap(w http.ResponseWriter, r *http.Request) {
 
 	urls := []URL{
 		{Loc: h.frontendURL + "/"},
+		{Loc: h.frontendURL + "/posts"},
+		{Loc: h.frontendURL + "/things"},
 		{Loc: h.frontendURL + "/blog/"},
 	}
 

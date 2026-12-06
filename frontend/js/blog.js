@@ -5,6 +5,10 @@
 let currentPage = 1;
 const ITEMS_PER_PAGE = 10;
 
+// The articles backend only exists in production (APP_CONFIG.FEATURES, config.js).
+// Off-production we skip the request instead of logging a refused connection.
+const ARTICLES_API_ON = Boolean(window.APP_CONFIG?.FEATURES?.articlesApi);
+
 function getViewFromURL() {
     const params = new URLSearchParams(window.location.search);
     const path = window.location.pathname;
@@ -18,6 +22,7 @@ function getViewFromURL() {
 }
 
 async function fetchArticle(slug, shareToken) {
+    if (!ARTICLES_API_ON) return null;
     const apiBase = Utils.getApiBaseUrl();
     const lang = window.LanguageManager?.currentLang || 'fr';
 
@@ -78,6 +83,7 @@ async function fetchArticles(page = 1) {
     const apiBase = Utils.getApiBaseUrl();
     const lang = window.LanguageManager?.currentLang || 'fr';
     try {
+        if (!ARTICLES_API_ON) throw new Error('articles API disabled off-production');
         const response = await fetch(`${apiBase}/api/articles?page=${page}&lang=${lang}`);
         if (!response.ok) throw new Error('Failed to fetch');
         const data = await response.json();
@@ -159,6 +165,7 @@ function renderArticle(article) {
     }
 
     document.title = `${article.title} - Tom Andrieu`;
+    if (article.slug) document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://tomandrieu.com/blog/${encodeURIComponent(article.slug)}/`);
 
     document.getElementById('article-title').textContent = article.title;
     document.getElementById('article-date').textContent = ContentLoader.formatDate(article.publishedAt);
