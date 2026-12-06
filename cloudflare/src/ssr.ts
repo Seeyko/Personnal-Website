@@ -244,7 +244,7 @@ export function serveSitemap(env: Env): Response {
   const { frontendURL } = urls(env);
   type Link = { hreflang: string; href: string };
   type U = { loc: string; lastmod?: string; links: Link[] };
-  const out: U[] = [{ loc: `${frontendURL}/`, links: [] }, { loc: `${frontendURL}/blog/`, links: [] }];
+  const out: U[] = [`/`, `/posts`, `/things`, `/blog/`].map((p) => ({ loc: frontendURL + p, links: [] }));
 
   const all = (lang: string) => {
     const list: StoredArticle[] = [];

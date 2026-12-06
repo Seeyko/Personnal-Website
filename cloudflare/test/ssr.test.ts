@@ -125,6 +125,7 @@ describe('sitemap and robots', () => {
     expect(xml).toContain('<loc>https://tomandrieu.com/blog/bonjour/</loc>');
     expect(xml).toContain('hreflang="en" href="https://tomandrieu.com/blog/bonjour/?lang=en"');
     expect(xml).not.toContain('secret');
+    for (const p of ['/', '/posts', '/things', '/blog/']) expect(xml).toContain(`<loc>https://tomandrieu.com${p}</loc>`);
   });
   it('robots points to the sitemap', async () => {
     expect(await (await call('/robots.txt')).text()).toBe('User-agent: *\nAllow: /\n\nSitemap: https://tomandrieu.com/sitemap.xml\n');
