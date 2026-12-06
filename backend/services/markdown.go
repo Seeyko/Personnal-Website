@@ -437,3 +437,19 @@ func (s *ArticleService) GetImagePath(slug, filename string) string {
 func (s *ArticleService) GetArticlesDir() string {
 	return s.articlesDir
 }
+
+// AllArticlesFull returns a copy of every cached article with its content and
+// password hash. Used by cmd/export-articles to bundle the blog into the
+// Cloudflare Worker at build time; never expose it over HTTP.
+func (s *ArticleService) AllArticlesFull() []models.Article {
+	s.cacheMu.RLock()
+	defer s.cacheMu.RUnlock()
+	out := make([]models.Article, 0, len(s.cache))
+	for _, a := range s.cache {
+		if a.Slug == "" { // drafts come back as empty articles
+			continue
+		}
+		out = append(out, a)
+	}
+	return out
+}
