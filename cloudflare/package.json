@@ -10,8 +10,7 @@
     "deploy": "npm run build && wrangler d1 migrations apply tomandrieu-com --remote && wrangler deploy"
   },
   "dependencies": {
-    "bcryptjs": "^3.0.3",
-    "postal-mime": "^4.2.1"
+    "bcryptjs": "^3.0.3"
   },
   "devDependencies": {
     "@cloudflare/vitest-pool-workers": "^0.23.0",
