@@ -1,22 +1,22 @@
 {
   "meta": {
     "name": "Tom Andrieu",
-    "title": "Product Builder · Transformation IA",
-    "description": "Product builder depuis 8 ans. Ce qui m'anime : aider la société à se restructurer autour de ce que l'IA peut nous apporter, plutôt que de juste aller plus vite."
+    "title": "Product Builder · Cofondateur d'Alcoria",
+    "description": "Product builder depuis 8 ans, cofondateur d'Alcoria avec Gabriel Desbouis. On aide les entreprises autour d'Avignon à faire entrer l'IA dans leur travail, de l'audit aux outils sur mesure."
   },
   "hero": {
     "title": "SALUT",
     "signature": "Tom",
-    "quote": "Je construis des produits depuis 8 ans. Ce qui m'anime aujourd'hui, c'est d'aider les gens, et plus largement la société, à se restructurer autour de ce que l'IA peut nous apporter. Je ne crois pas qu'on s'en sortira en faisant la même chose plus vite. L'IA nous donne l'occasion de repartir d'une feuille blanche, dans notre travail comme dans notre quotidien, et j'ai envie qu'on la saisisse ensemble."
+    "quote": "Je construis des produits depuis 8 ans. Fin 2026, j'ai quitté mon poste pour monter Alcoria avec Gabriel. On va dans les entreprises autour d'Avignon, on regarde comment les équipes travaillent et on cherche avec elles où l'IA aide vraiment. Je ne crois pas qu'on s'en sortira en faisant la même chose plus vite. L'IA nous donne l'occasion de repartir d'une feuille blanche, et j'ai envie qu'on la saisisse ensemble."
   },
   "about": {
     "intro": "Je pense que l'IA ne va pas seulement <highlight>accélérer ce qu'on fait déjà</highlight>. Elle va nous obliger à <highlight>repenser la façon dont la société s'organise</highlight>.",
-    "detail": "La plupart des entreprises s'en servent pour gagner un peu de temps sur ce qu'elles faisaient déjà. Je les comprends, c'est le chemin le plus rassurant. Mais on passe à côté de l'essentiel : c'est un vrai bouleversement, qui touche notre travail comme notre quotidien. L'IA permet de reconstruire nos organisations en partant des gens, et pas des outils. Bien fait, ça peut changer notre rapport au travail, et plus largement la façon dont on vit ensemble. Si au passage les entreprises gagnent plus d'argent, tant mieux, mais ce n'est pas ce qui me fait me lever le matin. Ce que je veux, c'est apporter ma pierre à un monde meilleur.",
+    "detail": "La plupart des entreprises s'en servent pour gagner un peu de temps sur ce qu'elles faisaient déjà. Je les comprends, c'est le chemin le plus rassurant. Mais on passe à côté de l'essentiel : c'est un vrai bouleversement, qui touche notre travail comme notre quotidien. L'IA permet de reconstruire nos organisations en partant des gens, et pas des outils. Bien fait, ça peut changer notre rapport au travail, et plus largement la façon dont on vit ensemble. Si au passage les entreprises gagnent plus d'argent, tant mieux, mais ce n'est pas ce qui me fait me lever le matin. Ce que je veux, c'est apporter ma pierre à un monde meilleur. C'est pour ça qu'on a monté Alcoria avec Gabriel.",
     "specs": {
       "location": "FRANCE",
       "experience": "8+ ANS",
       "focus": "HUMAIN · IA · PRODUIT",
-      "status": "EN BUILD"
+      "status": "COFONDATEUR · ALCORIA"
     },
     "specLabels": {
       "location": "LOCALISATION",

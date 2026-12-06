@@ -654,3 +654,125 @@
         display: none;
     }
 }
+
+/* ─── Brand branches (git-history.json "brand") ───
+   A branch can wear its own brand colours in every theme. Alcoria: night
+   blue, gold and paper, from alcoria.fr. The !important flags beat each
+   theme's own marker, line and overlay styling on purpose. */
+.git-brand-alcoria {
+    --alcoria-nuit: #0e1733;
+    --alcoria-or: #e9c46a;
+    --alcoria-papier: #efede8;
+    --branch-color: #e9c46a;
+}
+
+path.git-branch.git-brand-alcoria {
+    stroke: #e9c46a !important;
+    stroke-width: 4px !important;
+    opacity: 1 !important;
+    filter: drop-shadow(0 0 4px rgba(233, 196, 106, 0.55));
+}
+
+circle.git-node.git-brand-alcoria {
+    fill: #e9c46a !important;
+    stroke: #0e1733 !important;
+    stroke-width: 2px;
+}
+
+.git-commit-marker.git-brand-alcoria,
+.mobile-commit.git-brand-alcoria .mobile-commit-card {
+    background: var(--alcoria-nuit) !important;
+    border: 1px solid var(--alcoria-or) !important;
+    border-left: 3px solid var(--alcoria-or) !important;
+    border-radius: 999px !important;
+    box-shadow: 0 0 0 3px rgba(233, 196, 106, 0.18), 0 6px 18px rgba(14, 23, 51, 0.35) !important;
+    color: var(--alcoria-papier) !important;
+    font-family: "Instrument Sans", "Helvetica Neue", Arial, sans-serif !important;
+    text-transform: none !important;
+    letter-spacing: -0.01em !important;
+    text-shadow: none !important;
+}
+
+/* Room for the gold ring when the label is clamped to the right edge */
+.git-commit-marker.git-brand-alcoria {
+    margin-left: -8px;
+}
+
+.mobile-commit.git-brand-alcoria .mobile-commit-card {
+    border-radius: 14px !important;
+}
+
+.git-commit-marker.git-brand-alcoria::before {
+    content: '' !important;
+    flex: none;
+    width: 14px !important;
+    height: 14px !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: url('/assets/brand/alcoria-symbole.svg') center / contain no-repeat !important;
+}
+
+.git-commit-marker.git-brand-alcoria .marker-title,
+.mobile-commit.git-brand-alcoria .mobile-commit-title {
+    color: var(--alcoria-papier) !important;
+    font-weight: 600 !important;
+    font-family: inherit !important;
+    text-transform: none !important;
+}
+
+.git-commit-marker.git-brand-alcoria .marker-badge,
+.mobile-commit.git-brand-alcoria .mobile-commit-badge {
+    background: var(--alcoria-or) !important;
+    box-shadow: 0 0 6px var(--alcoria-or) !important;
+}
+
+.git-commit-marker.git-brand-alcoria::after,
+.mobile-commit.git-brand-alcoria .mobile-commit-chevron,
+.mobile-commit.git-brand-alcoria .mobile-commit-date {
+    color: var(--alcoria-or) !important;
+}
+
+.git-commit-marker.git-brand-alcoria:hover {
+    background: var(--alcoria-nuit) !important;
+    box-shadow: 0 0 0 4px rgba(233, 196, 106, 0.35), 0 8px 22px rgba(14, 23, 51, 0.45) !important;
+}
+
+.mobile-commit.git-brand-alcoria .mobile-commit-details,
+.mobile-commit.git-brand-alcoria .mobile-commit-description,
+.mobile-commit.git-brand-alcoria .mobile-commit-company,
+.mobile-commit.git-brand-alcoria .mobile-commit-location {
+    color: var(--alcoria-papier) !important;
+}
+
+.git-timeline-overlay.git-brand-alcoria,
+.git-timeline-overlay.git-brand-alcoria .overlay-content {
+    background: #0e1733 !important;
+    border-top-color: #e9c46a !important;
+    border: 1px solid #e9c46a !important;
+    color: #efede8 !important;
+    --branch-color: #e9c46a;
+}
+
+.git-timeline-overlay.git-brand-alcoria .overlay-title,
+.git-timeline-overlay.git-brand-alcoria .overlay-description,
+.git-timeline-overlay.git-brand-alcoria .overlay-location,
+.git-timeline-overlay.git-brand-alcoria .overlay-date,
+.git-timeline-overlay.git-brand-alcoria .overlay-hash {
+    color: #efede8 !important;
+}
+
+.git-timeline-overlay.git-brand-alcoria .overlay-company {
+    color: #e9c46a !important;
+}
+
+.git-timeline-overlay.git-brand-alcoria .overlay-tag {
+    background: rgba(233, 196, 106, 0.12) !important;
+    border-color: rgba(233, 196, 106, 0.5) !important;
+    color: #e9c46a !important;
+}
+
+.git-timeline-overlay.git-brand-alcoria .overlay-description {
+    background: transparent !important;
+    border-color: rgba(233, 196, 106, 0.35) !important;
+    box-shadow: none !important;
+}
