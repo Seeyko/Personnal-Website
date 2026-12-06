@@ -153,8 +153,7 @@ Pushing to `main` deploys through `.github/workflows/deploy-cloudflare.yml` (nee
 
 ```bash
 cd cloudflare
-npx wrangler d1 migrations apply tomandrieu-com --remote   # when migrations changed
-npm run deploy
+npm run deploy   # build, apply pending D1 migrations, upload the Worker
 ```
 
 DNS for `tomandrieu.com` is on Cloudflare. The Worker owns `tomandrieu.com`, `www` (redirects to the apex) and `api`; the other subdomains and the mail records point to other servers.
