@@ -40,7 +40,7 @@ Un seul Worker `tomandrieu-com` (dossier `cloudflare/`) :
 7. [x] Zone DNS Cloudflare : recopier tous les enregistrements Hostinger, vérifier, basculer les NS chez Hostinger.
 8. [x] Domaines personnalisés du Worker (apex, www, api), vérification en prod (pages, thèmes, blog, unlock, admin, xeet, mail).
 9. [x] CI : GitHub Action `deploy-cloudflare.yml` (push sur `main`).
-10. [~] Retirer le site de Dokploy (frontend, backend, Postgres `portfolio` après dump : conteneurs arrêtés le 2026-12-06, suppression dans l'UI Dokploy à faire), supprimer Dockerfiles/compose/nginx/`.env*` du repo, mettre à jour README/CLAUDE.md.
+10. [x] Retirer le site de Dokploy (frontend, backend, Postgres `portfolio` après dump : supprimés de l'UI Dokploy avec leurs volumes le 2026-12-06), supprimer Dockerfiles/compose/nginx/`.env*` du repo, mettre à jour README/CLAUDE.md.
 
 ## Critères d'acceptation
 
@@ -59,4 +59,4 @@ Un seul Worker `tomandrieu-com` (dossier `cloudflare/`) :
 
 - 2026-12-06 : zone Cloudflare active (NS laura/syeef.ns.cloudflare.com), 34 enregistrements recopiés en « DNS only » (comparés aux NS Hostinger : 0 écart), apex/www/api attachés au Worker. Comparaison ancien serveur ↔ prod Cloudflare : 84 routes, 9 écarts attendus (front de `main` plus récent que celui déployé, `/contenu` ne redirige plus vers `:4200`, favicon, données xeet plus riches, santé JSON sur l'hôte API).
 - Conteneurs frontend/backend arrêtés (restart=no) et Postgres `portfolio` mis à 0 réplique sur le VPS. Dump final : `C:\Users\andri\backups\tomandrieu-com\portfolio-final.sql` (les lignes `access_log` ajoutées depuis l'import viennent toutes des tests de migration).
-- Reste : supprimer les trois services dans l'UI Dokploy (connexion requise), créer le token API Cloudflare pour la GitHub Action.
+- Services du site et Cap supprimés de l'UI Dokploy. Token API Cloudflare « github-actions-deploy-tomandrieu-com » (template Edit Cloudflare Workers + D1 Edit) créé, secrets `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID` posés dans l'environnement GitHub `production`.
