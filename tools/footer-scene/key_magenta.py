@@ -486,7 +486,7 @@ def patch_scenes(theme, sizes, aspect_txt):
     version = f'{datetime.now():%Y%m%d-%H%M}'
     js = re.sub(r"(const ASSET_VERSION = ')[^']*'", rf"\g<1>{version}'", js)
     FOOTER_JS.write_text(js, encoding='utf-8')
-    # The script itself changed (SCENES): nginx caches it immutable, bump its URL.
+    # The script itself changed (SCENES): the Worker caches it immutable, bump its URL.
     with open(INDEX_HTML, encoding='utf-8', newline='') as f:
         html = f.read()
     html = re.sub(r'(/js/components/site-footer\.js\?v=)[^"]*', rf'\g<1>{version}', html)

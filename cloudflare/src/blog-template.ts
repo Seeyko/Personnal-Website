@@ -1,5 +1,5 @@
-// Generated once from backend/handlers/templates/blog.html (the Go SSR template)
-// by a conversion script, then kept by hand. Edit this file, not the old template.
+// Generated once from the old Go SSR template (backend/handlers/templates/blog.html, removed)
+// by a conversion script, then kept by hand: this file is the blog template now.
 import { esc, truncate, formatDate, isoDate, truthy } from './html';
 import type { TemplateData } from './ssr';
 

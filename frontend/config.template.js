@@ -1,7 +1,7 @@
 /**
  * Application Configuration
  *
- * This template is processed by envsubst during Docker build.
+ * cloudflare/scripts/build.mjs fills this template when building the site.
  * Environment variables are injected at build/deploy time.
  */
 window.APP_CONFIG = {
