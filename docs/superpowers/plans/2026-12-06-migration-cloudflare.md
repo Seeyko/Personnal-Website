@@ -31,16 +31,16 @@ Un seul Worker `tomandrieu-com` (dossier `cloudflare/`) :
 
 ## Étapes
 
-1. [ ] Exporteur Go `backend/cmd/export-articles` → `cloudflare/src/generated/articles.json` (HTML identique au Go actuel).
-2. [ ] Worker TS : routes, SSR (port de `templates/blog.html`), API articles/unlock/admin, xeet, sitemap/robots.
-3. [ ] Tests Vitest portés de `ssr_test.go` et `xeet_test.go` + tests API.
-4. [ ] Build des assets (`cloudflare/scripts/build-assets.mjs`) = liste du Dockerfile front + `config.js` généré.
-5. [ ] D1 : schéma + import des données Postgres de prod.
-6. [ ] Déploiement sur `*.workers.dev`, comparaison automatique prod Go ↔ Worker sur toutes les routes.
-7. [ ] Zone DNS Cloudflare : recopier tous les enregistrements Hostinger, vérifier, basculer les NS chez Hostinger.
-8. [ ] Domaines personnalisés du Worker (apex, www, api), vérification en prod (pages, thèmes, blog, unlock, admin, xeet, mail).
-9. [ ] CI : GitHub Action `deploy-cloudflare.yml` (push sur `main`).
-10. [ ] Retirer le site de Dokploy (frontend, backend, Postgres `portfolio` après dump), supprimer Dockerfiles/compose/nginx/`.env*` du repo, mettre à jour README/CLAUDE.md.
+1. [x] Exporteur Go `backend/cmd/export-articles` → `cloudflare/src/generated/articles.json` (HTML identique au Go actuel).
+2. [x] Worker TS : routes, SSR (port de `templates/blog.html`), API articles/unlock/admin, xeet, sitemap/robots.
+3. [x] Tests Vitest portés de `ssr_test.go` et `xeet_test.go` + tests API.
+4. [x] Build des assets (`cloudflare/scripts/build.mjs`) = liste du Dockerfile front + `config.js` généré.
+5. [x] D1 : schéma + import des données Postgres de prod.
+6. [x] Déploiement sur `*.workers.dev`, comparaison automatique prod Go ↔ Worker sur toutes les routes.
+7. [x] Zone DNS Cloudflare : recopier tous les enregistrements Hostinger, vérifier, basculer les NS chez Hostinger.
+8. [x] Domaines personnalisés du Worker (apex, www, api), vérification en prod (pages, thèmes, blog, unlock, admin, xeet, mail).
+9. [x] CI : GitHub Action `deploy-cloudflare.yml` (push sur `main`).
+10. [~] Retirer le site de Dokploy (frontend, backend, Postgres `portfolio` après dump : conteneurs arrêtés le 2026-12-06, suppression dans l'UI Dokploy à faire), supprimer Dockerfiles/compose/nginx/`.env*` du repo, mettre à jour README/CLAUDE.md.
 
 ## Critères d'acceptation
 
@@ -54,3 +54,9 @@ Un seul Worker `tomandrieu-com` (dossier `cloudflare/`) :
 - **bcrypt sur Workers gratuit (10 ms CPU)** : vérifier en préprod ; sinon repli (WASM ou re-hash).
 - **Propagation NS** : pendant la propagation, l'ancien hébergement reste en ligne ; on ne coupe Dokploy qu'après vérification en prod via Cloudflare.
 - **Retour arrière** : remettre les NS `dns-parking.com` chez Hostinger (la zone Hostinger n'est pas supprimée) ; le dump Postgres est gardé dans `C:\Users\andri\backups\tomandrieu-com\`.
+
+## Journal
+
+- 2026-12-06 : zone Cloudflare active (NS laura/syeef.ns.cloudflare.com), 34 enregistrements recopiés en « DNS only » (comparés aux NS Hostinger : 0 écart), apex/www/api attachés au Worker. Comparaison ancien serveur ↔ prod Cloudflare : 84 routes, 9 écarts attendus (front de `main` plus récent que celui déployé, `/contenu` ne redirige plus vers `:4200`, favicon, données xeet plus riches, santé JSON sur l'hôte API).
+- Conteneurs frontend/backend arrêtés (restart=no) et Postgres `portfolio` mis à 0 réplique sur le VPS. Dump final : `C:\Users\andri\backups\tomandrieu-com\portfolio-final.sql` (les lignes `access_log` ajoutées depuis l'import viennent toutes des tests de migration).
+- Reste : supprimer les trois services dans l'UI Dokploy (connexion requise), créer le token API Cloudflare pour la GitHub Action.
