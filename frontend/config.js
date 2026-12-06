@@ -4,7 +4,7 @@
  * This file is replaced at deploy time with environment-specific values.
  * For local development, use the defaults below.
  *
- * In Docker, this file is generated from config.template.js using envsubst.
+ * In production, cloudflare/scripts/build.mjs generates it from config.template.js.
  */
 window.APP_CONFIG = {
     // API URL - where the backend API lives

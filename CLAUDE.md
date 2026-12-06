@@ -6,7 +6,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This is a personal portfolio website (tomandrieu.com) with a monorepo structure:
 - `/frontend` - Static frontend with multiple switchable themes (no build system)
-- `/backend` - (Future) Backend services
+- `/cloudflare` - Cloudflare Worker serving the site, the blog (SSR), the API and the admin, with D1
+- `/backend` - Go article exporter used by the Worker build
+- `/blog/articles` - Markdown articles
 
 ## Agent Collaboration
 
@@ -93,9 +95,9 @@ Then open `http://localhost:8000` (or `http://localhost:8000?theme=blueprint` to
 │   ├── js/             # JavaScript files
 │   ├── themes/         # Theme-specific files
 │   └── index.html      # Main HTML file
-├── nginx/              # Nginx configuration
-├── Dockerfile          # Frontend container
-├── docker-compose.yml  # Docker orchestration
+├── cloudflare/         # Worker (site, blog SSR, API, admin) + D1, see README
+├── backend/            # Go article exporter (Markdown → JSON at build time)
+├── blog/articles/      # Markdown articles
 └── CLAUDE.md           # This file
 ```
 

@@ -5,6 +5,3 @@
 *.go text eol=lf
 go.mod text eol=lf
 go.sum text eol=lf
-
-# Dockerfile should use LF
-Dockerfile text eol=lf
