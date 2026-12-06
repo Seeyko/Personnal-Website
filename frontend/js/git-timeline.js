@@ -53,6 +53,15 @@ const GitTimeline = (() => {
     };
 
     /**
+     * Extra class for a branch that wears its own brand colours whatever the
+     * theme (git-history.json "brand": "alcoria" -> "git-brand-alcoria").
+     * Styled in css/timeline.css.
+     */
+    function brandClass(branch) {
+        return branch.brand && /^[a-z0-9-]+$/.test(branch.brand) ? ` git-brand-${branch.brand}` : '';
+    }
+
+    /**
      * Color of a branch type ('work', 'project', 'education', 'trunk') in the
      * active theme: its --git-<type>-color custom property, else CONFIG.colors.
      */
@@ -303,7 +312,7 @@ const GitTimeline = (() => {
             // Branch path (now passes trunkY)
             const pathD = createBranchPath(branch, laneY, trunkY, totalWidth);
             const path = createSvgElement('path', {
-                class: `git-branch git-branch-${branch.type}`,
+                class: `git-branch git-branch-${branch.type}${brandClass(branch)}`,
                 d: pathD,
                 stroke: color,
                 'stroke-width': CONFIG.lineWidth,
@@ -315,7 +324,7 @@ const GitTimeline = (() => {
 
             // Start node on trunk
             const startNode = createSvgElement('circle', {
-                class: `git-node git-node-${branch.type}`,
+                class: `git-node git-node-${branch.type}${brandClass(branch)}`,
                 cx: branch._startX,
                 cy: trunkY,
                 r: CONFIG.trunkNodeRadius,
@@ -328,7 +337,7 @@ const GitTimeline = (() => {
             if (ongoing) {
                 const endX = totalWidth - CONFIG.padding.right;
                 const endNode = createSvgElement('circle', {
-                    class: `git-node git-node-ongoing git-node-${branch.type}`,
+                    class: `git-node git-node-ongoing git-node-${branch.type}${brandClass(branch)}`,
                     cx: endX,
                     cy: laneY,
                     r: CONFIG.commitRadius,
@@ -337,7 +346,7 @@ const GitTimeline = (() => {
                 svg.appendChild(endNode);
             } else {
                 const endNode = createSvgElement('circle', {
-                    class: `git-node git-node-${branch.type}`,
+                    class: `git-node git-node-${branch.type}${brandClass(branch)}`,
                     cx: branch._endX,
                     cy: trunkY,
                     r: CONFIG.trunkNodeRadius,
@@ -347,6 +356,10 @@ const GitTimeline = (() => {
                 svg.appendChild(endNode);
             }
         });
+
+        // Brand branches draw on top, so their nodes are not hidden under a
+        // branch that ends the same month (CBA ends as Alcoria starts).
+        svg.querySelectorAll('[class*="git-brand-"]').forEach(el => svg.appendChild(el));
 
         container.appendChild(svg);
         // Store trunkY for use by commit cards
@@ -393,7 +406,7 @@ const GitTimeline = (() => {
                 let commitX = commitXFor(branch, commit, idx);
 
                 const marker = document.createElement('div');
-                marker.className = `git-commit-marker git-commit-${branch.type} ${ongoing ? 'ongoing' : ''}`;
+                marker.className = `git-commit-marker git-commit-${branch.type}${brandClass(branch)} ${ongoing ? 'ongoing' : ''}`;
                 marker.dataset.branchId = branch.id;
                 // Reachable and operable from the keyboard (see setupEvents())
                 marker.tabIndex = 0;
@@ -589,7 +602,8 @@ const GitTimeline = (() => {
         const branchType = card.className.match(/git-commit-(work|project|education)/)?.[1] || 'work';
 
         // Corner position set by the theme CSS (top-left of the section)
-        overlay.className = `git-timeline-overlay active git-overlay-${branchType} fixed-corner`;
+        const brand = card.className.match(/git-brand-[a-z0-9-]+/)?.[0];
+        overlay.className = `git-timeline-overlay active git-overlay-${branchType} fixed-corner${brand ? ' ' + brand : ''}`;
         placeOverlay(card);
 
         if (activeCommit && activeCommit !== card) activeCommit.setAttribute('aria-expanded', 'false');
@@ -853,7 +867,7 @@ const GitTimeline = (() => {
                 }
 
                 const commitEl = document.createElement('div');
-                commitEl.className = `mobile-commit mobile-commit-${branch.type}`;
+                commitEl.className = `mobile-commit mobile-commit-${branch.type}${brandClass(branch)}`;
 
                 commitEl.innerHTML = `
                     <div class="mobile-commit-card">

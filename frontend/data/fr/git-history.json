@@ -232,6 +232,7 @@
       "id": "alcoria",
       "name": "Alcoria",
       "type": "work",
+      "brand": "alcoria",
       "startDate": "2026-12",
       "endDate": "ongoing",
       "commits": [
