@@ -1289,7 +1289,7 @@ body[data-theme="blueprint"] .footer-content {
 
 body[data-theme="blueprint"] .footer-copyright {
   font-size: 0.7rem;
-  color: var(--line-white-dim);
+  color: var(--ink-3); /* was --line-white-dim (2.4:1) */
 }
 
 /* ─── Animations ─── */

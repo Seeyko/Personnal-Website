@@ -2514,7 +2514,7 @@ body[data-theme="retro90s"] .git-year-marker.current .git-year-tick {
 
 /* NOW: a red sticker that blinks (slowly) like a proper <blink> */
 body[data-theme="retro90s"] .git-now-marker span {
-  background: var(--color-red);
+  background: #dd0000; /* a hair darker than --color-red: white text AA */
   color: var(--color-white);
   font-family: var(--font-90s);
   font-weight: 700;

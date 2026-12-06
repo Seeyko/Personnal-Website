@@ -146,7 +146,8 @@
     width: 3px;
 }
 
-.git-year-marker.future {
+/* Only the tick fades: the label must keep AA contrast */
+.git-year-marker.future .git-year-tick {
     opacity: 0.4;
 }
 

@@ -558,7 +558,7 @@ const GitTimeline = (() => {
                     <span class="overlay-hash"></span>
                     <span class="overlay-date"></span>
                 </div>
-                <h4 class="overlay-title"></h4>
+                <h3 class="overlay-title"></h3>
                 <div class="overlay-meta">
                     <span class="overlay-company"></span>
                     <span class="overlay-location"></span>

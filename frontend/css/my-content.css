@@ -86,7 +86,6 @@
 .mc-filter-count {
   font-family: var(--t-font-mono);
   font-size: 0.72rem;
-  opacity: 0.65;
 }
 
 /* ─── Feed ─── */
@@ -155,8 +154,8 @@
   color: var(--t-dim);
 }
 
-.mc-context a { color: var(--t-accent); text-decoration: none; }
-.mc-context a:hover { text-decoration: underline; }
+.mc-context a { color: var(--t-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.mc-context a:hover { text-decoration-thickness: 2px; }
 
 .mc-post-title { margin: 0.6rem 0 0; font-size: 1.05rem; }
 
@@ -172,8 +171,8 @@
 
 .mc-text p { margin: 0 0 0.6rem; }
 .mc-text p:last-child { margin-bottom: 0; }
-.mc-text a { color: var(--t-accent); text-decoration: none; }
-.mc-text a:hover { text-decoration: underline; }
+.mc-text a { color: var(--t-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.mc-text a:hover { text-decoration-thickness: 2px; }
 
 .mc-post-foot {
   display: flex;
