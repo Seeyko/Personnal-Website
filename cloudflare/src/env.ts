@@ -9,10 +9,14 @@ export interface Env {
   POSTHOG_HOST?: string;
   JWT_EXPIRATION_HOURS?: string;
   XEET_UPSTREAM?: string;
+  MAIL_FORWARD_TO?: string;
+  MAIL_FORWARD_FROM?: string;
   // secrets
   JWT_SECRET: string;
   ADMIN_API_KEY: string;
   POSTHOG_API_KEY?: string;
+  RESEND_API_KEY?: string;
+  RESEND_WEBHOOK_SECRET?: string;
 }
 
 export function json(body: unknown, status = 200, headers: Record<string, string> = {}): Response {
