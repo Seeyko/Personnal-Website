@@ -50,9 +50,14 @@ export function plusAddress(forwardTo: string, recipient: string): string {
   return tag && domain ? `${user}+${tag}@${domain}` : forwardTo;
 }
 
+const ADDRESS = /^[^\s@<>"]+@[A-Za-z0-9.-]+$/;
+const headerAddr = (v: string | undefined) => (v && ADDRESS.test(v) ? v : '');
+const safeFilename = (v: string | null | undefined) => (v || 'piece-jointe').replace(/[\r\n"\\/]/g, '_').slice(0, 120);
+const safeType = (v: string | undefined) => (v && /^[\w.+-]+\/[\w.+-]+$/.test(v) ? v : 'application/octet-stream');
+
 function displayName(addr: { name?: string; address?: string } | undefined): string {
-  const n = (addr?.name || addr?.address || 'inconnu').replace(/["<>\r\n]/g, '').slice(0, 60);
-  return n;
+  // Shown in the From display name only: no address-like characters, so it can't pass for another sender.
+  return (addr?.name || addr?.address || 'inconnu').replace(/["<>@:,;\\\r\n\t]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60) || 'inconnu';
 }
 
 async function resend(env: Env, path: string, init: RequestInit = {}): Promise<Response> {
@@ -89,7 +94,7 @@ export async function handleInboundMail(req: Request, env: Env): Promise<Respons
 
   const got = await resend(env, `/emails/receiving/${encodeURIComponent(emailId)}`);
   if (!got.ok) {
-    console.error('resend get received email', got.status, await got.text());
+    console.error('resend get received email failed', got.status);
     return json({ error: 'fetch failed' }, 502);
   }
   const email = (await got.json()) as { to?: string[]; raw?: { download_url?: string } };
@@ -101,12 +106,12 @@ export async function handleInboundMail(req: Request, env: Env): Promise<Respons
   const recipient = (event.data.to?.[0] || email.to?.[0] || '').trim();
   const sender = parsed.from;
   const attachments = parsed.attachments.map((a) => ({
-    filename: a.filename || 'piece-jointe',
+    filename: safeFilename(a.filename),
     content: String(a.content),
-    content_type: a.mimeType,
+    content_type: safeType(a.mimeType),
     content_id: a.contentId ? a.contentId.replace(/^<|>$/g, '') : undefined,
   }));
-  const replyTo = parsed.replyTo?.[0]?.address || sender?.address;
+  const replyTo = headerAddr(parsed.replyTo?.[0]?.address) || headerAddr(sender?.address);
 
   const sent = await resend(env, '/emails', {
     method: 'POST',
@@ -119,11 +124,11 @@ export async function handleInboundMail(req: Request, env: Env): Promise<Respons
       text: parsed.text || undefined,
       html: parsed.html || undefined,
       attachments: attachments.length ? attachments : undefined,
-      headers: { 'X-Original-To': recipient, 'X-Original-From': sender?.address || '' },
+      headers: { 'X-Original-To': headerAddr(recipient), 'X-Original-From': headerAddr(sender?.address) },
     }),
   });
   if (!sent.ok) {
-    console.error('resend forward', sent.status, await sent.text());
+    console.error('resend forward failed', sent.status);
     return json({ error: 'forward failed' }, 502);
   }
   await env.DB.prepare('INSERT OR IGNORE INTO mail_forwards (event_id, email_id) VALUES (?, ?)').bind(eventId, emailId).run();
