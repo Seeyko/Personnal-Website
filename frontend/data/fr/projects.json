@@ -39,7 +39,10 @@
       "/assets/ciboulot-systeme.webp",
       "/assets/ciboulot-popote.webp",
       "/assets/ciboulot-marmotti.webp",
-      "/assets/ciboulot-meli.webp"
+      "/assets/ciboulot-meli.webp",
+      "/assets/ciboulot-popote-avis.webp",
+      "/assets/ciboulot-marmotti-liste.webp",
+      "/assets/ciboulot-meli-semaine.webp"
     ],
     "tags": [
       "IA",
@@ -56,8 +59,8 @@
     "url": "https://mylittlegarden.tomandrieu.com",
     "images": [
       "/assets/my-little-garden-jardin.webp",
-      "/assets/my-little-garden-jeux.webp",
-      "/assets/my-little-garden-exercices.webp"
+      "/assets/my-little-garden-app-fr.webp",
+      "/assets/my-little-garden-grenouille-fr.webp"
     ],
     "tags": [
       "SwiftUI",
