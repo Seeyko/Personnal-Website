@@ -12,7 +12,7 @@
   /* default skin (also the fallback before a theme loads) */
   --t-ink: #2c2825;
   --t-dim: #756d64;
-  --t-faint: #b5aea5;
+  --t-faint: #787068; /* was #b5aea5: AA on paper */
   --t-card: #ffffff;
   --t-card-hover: #ffffff;
   --t-line: rgba(44, 40, 37, 0.08);
@@ -571,7 +571,7 @@ body[data-theme="terminal"] .thing,
 body[data-theme="terminal"] .things-sheet {
   --t-ink: #33ff00;
   --t-dim: #25b000;
-  --t-faint: #1f521f;
+  --t-faint: #1c9400; /* was #1f521f: AA on CRT black */
   --t-card: #0d0d0d;
   --t-card-hover: #111;
   --t-line: #1f521f;
@@ -609,7 +609,7 @@ body[data-theme="blueprint"] .thing,
 body[data-theme="blueprint"] .things-sheet {
   --t-ink: rgba(255, 255, 255, 0.95);
   --t-dim: rgba(255, 255, 255, 0.66);
-  --t-faint: rgba(255, 255, 255, 0.35);
+  --t-faint: rgba(255, 255, 255, 0.55); /* was .35: AA on blueprint */
   --t-card: rgba(0, 34, 68, 0.72);
   --t-card-hover: rgba(0, 44, 88, 0.85);
   --t-line: rgba(255, 255, 255, 0.28);
@@ -654,7 +654,7 @@ body[data-theme="retro90s"] .thing,
 body[data-theme="retro90s"] .things-sheet {
   --t-ink: #000000;
   --t-dim: #333333;
-  --t-faint: #555555;
+  --t-faint: #4a4a4a; /* was #555: AA on silver */
   --t-card: #c0c0c0;
   --t-card-hover: #c8c8c8;
   --t-line: #808080;
@@ -676,6 +676,8 @@ body[data-theme="retro90s"] .things-sheet {
   --t-title-weight: 900;
 }
 
+/* /posts sets accent text straight on silver: #ff00ff is 1.7:1 there, use visited-link purple */
+body[data-theme="retro90s"] .mc-page { --t-accent: #800080; }
 body[data-theme="retro90s"] .thing-hit { border: 0; }
 body[data-theme="retro90s"] .things-title {
   color: #ff00ff;
@@ -1023,12 +1025,14 @@ body[data-theme="fps"] .things-sheet {
   padding: 0.55rem 0 0;
   gap: 0.05rem;
   align-items: center;
-  opacity: 0.62;
-  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(.2, .8, .2, 1);
+  transition: transform 0.4s cubic-bezier(.2, .8, .2, 1);
 }
 .things-grid .thing-hit:hover .thing-body,
-.things-grid .thing-hit:focus-visible .thing-body { opacity: 1; transform: translateY(2px); }
-.things-grid .thing-name { font-size: 0.9rem; font-weight: 500; }
+.things-grid .thing-hit:focus-visible .thing-body { transform: translateY(2px); }
+/* Muted at rest via color, not opacity (opacity broke AA contrast) */
+.things-grid .thing-name { font-size: 0.9rem; font-weight: 500; color: var(--t-dim); transition: color 0.3s ease; }
+.things-grid .thing-hit:hover .thing-name,
+.things-grid .thing-hit:focus-visible .thing-name { color: var(--t-ink); }
 .things-grid .thing-brand { font-size: 0.62rem; }
 .things-grid .thing-note,
 .things-grid .thing-tags { display: none; }

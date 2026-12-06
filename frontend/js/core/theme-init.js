@@ -51,9 +51,19 @@ const ThemeInit = (() => {
                 ScrollEffects.initSmoothScroll();
             }
 
-            // Initialize Git Timeline
+            // Git Timeline: below the fold, so the reveal doesn't wait for its
+            // data and render. It starts at the first quiet moment after the
+            // load event (its stylesheet is loaded off the critical path, and
+            // `load` waits for it), well before the boot intro hands over to
+            // Blip Draw.
             if (window.GitTimeline) {
-                await GitTimeline.init();
+                const startTimeline = () => GitTimeline.init().catch(err => console.error('[GitTimeline]', err));
+                const whenIdle = () => window.requestIdleCallback
+                    ? requestIdleCallback(startTimeline, { timeout: 1000 })
+                    : setTimeout(startTimeline, 100);
+                document.readyState === 'complete'
+                    ? whenIdle()
+                    : window.addEventListener('load', whenIdle, { once: true });
             }
 
             // Latest-articles preview: only on a page that has the grid for it.
@@ -80,6 +90,7 @@ const ThemeInit = (() => {
             // CSS-only.
             const onAdmin = !!document.querySelector('.admin-section');
             if (config.initEffects && !onAdmin) config.initEffects();
+            document.body.classList.remove('theme-pending');
             if (window.LanguageSwitcher) LanguageSwitcher.init();
 
             document.body.classList.remove('loading');
@@ -99,6 +110,7 @@ const ThemeInit = (() => {
             console.log(`%c[${name.toUpperCase()}] Ready`, 'color: #33ff00;');
         } catch (err) {
             console.error(`%c[${name.toUpperCase()}] Failed:`, 'color: #ff3333;', err);
+            document.body.classList.remove('theme-pending');
             // Don't leave the visitor staring at the spinner if rendering blew up.
             window.ThemeManager?.hideLoading?.();
             throw err;

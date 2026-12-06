@@ -1,102 +1,119 @@
 /**
- * Scroll Effects - GSAP scroll-triggered animations with observer fallback
+ * Scroll Effects - scroll-triggered reveals (IntersectionObserver + Web Animations)
  */
 
 const ScrollEffects = (() => {
     let initialized = false;
 
-    const hasGSAP = () => typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+    // Scroll reveals without GSAP: one IntersectionObserver per reveal set and
+    // a Web Animation per element, with the timings GSAP used to have
+    // (power3.out = easeOutCubic, power2.out = easeOutQuad, delay = index ×
+    // stagger, start = "top bottom-=N"). Each animation is created paused on
+    // its first frame, so the element waits hidden, and only fills backwards:
+    // once played it leaves nothing behind (no inline transform cancelling the
+    // themes' hover lift). This drops ~110 KB of GSAP + ScrollTrigger and their
+    // per-frame ticker from every page load.
+    const EASE = {
+        'power3.out': 'cubic-bezier(0.215, 0.61, 0.355, 1)',
+        'power2.out': 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+    };
+    const anims = new WeakMap();
+    const reduceMotion = () => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-    function animateWithGSAP(selector, opts = {}) {
+    // `.fade-in-up` rests at opacity 0 until `.visible`: give it its resting
+    // state now (without replaying its CSS transition), the animation covers it.
+    function settle(el) {
+        if (!el.classList.contains('fade-in-up') || el.classList.contains('visible')) return;
+        const prev = el.style.transition;
+        el.style.transition = 'none';
+        el.classList.add('visible');
+        void el.offsetWidth;
+        el.style.transition = prev;
+    }
+
+    function frame(f) {
+        const t = [];
+        if (f.x) t.push(`translateX(${f.x}px)`);
+        if (f.y) t.push(`translateY(${f.y}px)`);
+        if (f.scale !== undefined && f.scale !== 1) t.push(`scale(${f.scale})`);
+        return { opacity: f.opacity ?? 1, transform: t.length ? t.join(' ') : 'none' };
+    }
+
+    function reveal(selector, opts = {}) {
         const cfg = {
             from: { opacity: 0, y: 50, scale: 0.98 },
-            to: { opacity: 1, y: 0, scale: 1 },
-            duration: 0.6, ease: 'power3.out', stagger: 0.05,
-            start: 'top bottom-=100', toggleActions: 'play none none none',
+            duration: 0.6, ease: 'power3.out', stagger: 0, offset: 100,
             ...opts
         };
-
-        gsap.utils.toArray(selector).forEach((el, i) => {
-            gsap.fromTo(el, cfg.from, {
-                scrollTrigger: { trigger: el, start: cfg.start, toggleActions: cfg.toggleActions },
-                ...cfg.to, duration: cfg.duration, ease: cfg.ease, delay: i * cfg.stagger
+        const els = [...document.querySelectorAll(selector)].filter(el => !anims.has(el));
+        if (!els.length) return;
+        if (reduceMotion() || !Element.prototype.animate || !('IntersectionObserver' in window)) {
+            els.forEach(settle);
+            return;
+        }
+        const keyframes = [frame(cfg.from), frame({})];
+        const play = el => {
+            const a = anims.get(el);
+            if (a && a.playState === 'paused') a.play();
+        };
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                // In view past the start line, or already scrolled past it.
+                if (e.isIntersecting || e.boundingClientRect.top < 0) {
+                    io.unobserve(e.target);
+                    play(e.target);
+                }
             });
+        }, { rootMargin: `0px 0px -${cfg.offset}px 0px` });
+        els.forEach((el, i) => {
+            settle(el);
+            const a = el.animate(keyframes, {
+                duration: cfg.duration * 1000,
+                delay: i * cfg.stagger * 1000,
+                easing: EASE[cfg.ease] || cfg.ease,
+                fill: 'backwards'
+            });
+            a.pause();
+            a.onfinish = a.oncancel = () => { if (anims.get(el) === a) anims.delete(el); };
+            anims.set(el, a);
+            io.observe(el);
         });
     }
 
-    function animateWithObserver(selector, opts = {}) {
-        const cfg = {
-            threshold: 0.1, rootMargin: '0px 0px -50px 0px',
-            initial: { opacity: '0', transform: 'translateY(30px)', transition: 'opacity 0.6s ease, transform 0.6s ease' },
-            visible: { opacity: '1', transform: 'translateY(0)' },
-            ...opts
-        };
-
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(e => {
-                if (e.isIntersecting) {
-                    Object.assign(e.target.style, cfg.visible);
-                    e.target.classList.add('visible');
-                }
-            });
-        }, { threshold: cfg.threshold, rootMargin: cfg.rootMargin });
-
-        document.querySelectorAll(selector).forEach(el => {
-            Object.assign(el.style, cfg.initial);
-            observer.observe(el);
-        });
+    // Blip Draw takes over some of these elements and draws them its own way:
+    // drop the pending reveal and leave the element in its resting state.
+    function release(el) {
+        const a = anims.get(el);
+        if (a) { anims.delete(el); a.cancel(); }
+        settle(el);
     }
 
     function animateProjectCards() {
-        hasGSAP()
-            ? animateWithGSAP('.project-card', { from: { opacity: 0, y: 50, scale: 0.98 }, duration: 0.6, stagger: 0.05 })
-            : animateWithObserver('.project-card');
+        reveal('.project-card', { from: { opacity: 0, y: 50, scale: 0.98 }, duration: 0.6, stagger: 0.05 });
     }
 
     function animateBlogCards() {
-        hasGSAP()
-            ? animateWithGSAP('.blog-card', { from: { opacity: 0, y: 30, scale: 0.98 }, duration: 0.5, stagger: 0.1 })
-            : animateWithObserver('.blog-card');
+        reveal('.blog-card', { from: { opacity: 0, y: 30, scale: 0.98 }, duration: 0.5, stagger: 0.1 });
     }
 
     function animateSectionHeaders() {
-        if (hasGSAP()) {
-            gsap.utils.toArray('.section-header').forEach(h => {
-                gsap.fromTo(h, { opacity: 0, x: -30 }, {
-                    scrollTrigger: { trigger: h, start: 'top bottom-=50', toggleActions: 'play none none none' },
-                    opacity: 1, x: 0, duration: 0.5, ease: 'power2.out'
-                });
-            });
-        } else {
-            animateWithObserver('.section-header', {
-                initial: { opacity: '0', transform: 'translateX(-30px)', transition: 'opacity 0.5s ease, transform 0.5s ease' },
-                visible: { opacity: '1', transform: 'translateX(0)' }
-            });
-        }
+        reveal('.section-header', { from: { opacity: 0, x: -30 }, duration: 0.5, ease: 'power2.out', offset: 50 });
     }
 
     function animateInfoCards() {
-        hasGSAP()
-            ? animateWithGSAP('.about-card, .contact-card', { from: { opacity: 0, y: 30 }, duration: 0.7 })
-            : animateWithObserver('.about-card, .contact-card');
+        reveal('.about-card, .contact-card', { from: { opacity: 0, y: 30 }, duration: 0.7 });
     }
 
     function initAll() {
         if (initialized) return;
-        if (hasGSAP()) gsap.registerPlugin(ScrollTrigger);
         animateProjectCards();
         animateSectionHeaders();
         animateInfoCards();
         initialized = true;
     }
 
-    function initResizeHandler() {
-        let timeout;
-        window.addEventListener('resize', () => {
-            clearTimeout(timeout);
-            timeout = setTimeout(() => hasGSAP() && ScrollTrigger.refresh(), 250);
-        });
-    }
+    // Kept for the themes' boot sequence: the observers need no refresh.
+    function initResizeHandler() {}
 
     // Every same-page #link (nav, menu, CTAs, footer), including ones added
     // later, lands its section through ThemeInit.scrollToSection: the same
@@ -118,7 +135,7 @@ const ScrollEffects = (() => {
         });
     }
 
-    return { initAll, initResizeHandler, initSmoothScroll, animateBlogCards };
+    return { initAll, initResizeHandler, initSmoothScroll, animateBlogCards, release };
 })();
 
 window.ScrollEffects = ScrollEffects;

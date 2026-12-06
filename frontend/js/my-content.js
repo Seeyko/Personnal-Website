@@ -310,7 +310,10 @@
     }
 
     async function load() {
-        const res = await fetch(DATA_URL, { cache: 'no-cache' });
+        // content.html's <head> starts this request before any script loads.
+        const early = window.__postsArchive;
+        window.__postsArchive = null;
+        const res = await (early || fetch(DATA_URL, { cache: 'no-cache' }));
         // No archive yet (first sync not merged): an empty feed, not an error.
         // The server answers a missing file with index.html (200), hence the type check.
         const isJSON = (res.headers.get('content-type') || '').includes('json');
@@ -370,10 +373,14 @@
     }
 
     async function init() {
+        // The archive is the page's biggest download: request it alongside
+        // the UI strings rather than after them.
+        const loading = load();
+        loading.catch(() => {}); // handled below, once the strings are in
         if (window.LanguageManager && !LanguageManager.isLoaded) await LanguageManager.init();
         bind();
         try {
-            await load();
+            await loading;
             render();
         } catch (err) {
             console.error('[posts]', err);

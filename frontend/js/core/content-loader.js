@@ -40,7 +40,7 @@ const ContentLoader = (() => {
         const craft = document.getElementById('craft-block');
         if (craft && siteContent.craft) {
             craft.textContent = '';
-            const title = document.createElement('h4');
+            const title = document.createElement('h3');
             title.className = 'craft-title';
             title.textContent = siteContent.craft.title || '';
             const desc = document.createElement('p');

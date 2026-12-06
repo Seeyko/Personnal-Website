@@ -20,7 +20,7 @@
   --text-primary: #2c2825;
   --text-secondary: #5c5650;
   --text-tertiary: #756d64;
-  --text-muted: #b5aea5;
+  --text-muted: #787068; /* was #b5aea5: AA on --bg-primary */
 
   /* Accent - Refined teal */
   --accent: #3d7a73;

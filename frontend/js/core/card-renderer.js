@@ -21,6 +21,50 @@ const CardRenderer = (() => {
         }
     };
 
+    // Right-sized WebP variants made by tools/responsive-images/make_variants.py:
+    // /assets/x/name.png -> /assets/responsive/x/name-{w}.webp, cropped to the
+    // card's 1.6-1.8 box (what object-fit: cover shows anyway).
+    const VARIANT_WIDTHS = [400, 560, 720, 1120];
+    const CARD_SIZES = '(max-width: 768px) 94vw, (max-width: 1200px) 45vw, 550px';
+    const variant = (src, w) => src.replace(/^\/assets\/(.+)\.(png|jpe?g|webp)$/i, `/assets/responsive/$1-${w}.webp`);
+    const hasVariants = src => /^\/assets\/(?!responsive\/).+\.(png|jpe?g|webp)$/i.test(src);
+
+    // Slides past the second keep their sources in data-* until the carousel
+    // gets near them (see hydrateCarousel), so a 15-shot carousel costs 2 images.
+    function imageTag(src, alt, defer) {
+        const pre = defer ? 'data-' : '';
+        const attrs = hasVariants(src)
+            ? `${pre}src="${variant(src, 720)}" ${pre}srcset="${VARIANT_WIDTHS.map(w => `${variant(src, w)} ${w}w`).join(', ')}" sizes="${CARD_SIZES}" data-fallback="${src}"`
+            : `${pre}src="${src}"`;
+        return `<img ${attrs} alt="${alt}" class="project-image" width="720" height="450" loading="lazy" decoding="async">`;
+    }
+
+    function hydrate(img) {
+        if (!img?.dataset.src) return;
+        if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+        img.src = img.dataset.src;
+        delete img.dataset.src; delete img.dataset.srcset;
+    }
+
+    function hydrateCarousel(card) {
+        const slides = [...card.querySelectorAll('.carousel-slide')];
+        if (slides.length < 3) return;
+        const img = i => slides[(i + slides.length) % slides.length].querySelector('img');
+        new MutationObserver(() => {
+            const i = slides.findIndex(s => s.classList.contains('active'));
+            if (i >= 0) { hydrate(img(i)); hydrate(img(i + 1)); hydrate(img(i - 1)); }
+        }).observe(card.querySelector('.carousel-slides'), { subtree: true, attributes: true, attributeFilter: ['class'] });
+    }
+
+    // A missing variant falls back to the original image.
+    function addFallbacks(card) {
+        card.querySelectorAll('img[data-fallback]').forEach(img => img.addEventListener('error', () => {
+            if (img.getAttribute('src') === img.dataset.fallback) return;
+            img.removeAttribute('srcset');
+            img.src = img.dataset.fallback;
+        }, { once: true }));
+    }
+
     function createMediaContent(project, carouselId) {
         if (project.images?.length > 1) {
             return `
@@ -28,7 +72,7 @@ const CardRenderer = (() => {
                     <div class="carousel-slides">
                         ${project.images.map((img, i) => `
                             <div class="carousel-slide ${i === 0 ? 'active' : ''}" data-index="${i}">
-                                <img src="${img}" alt="${project.title} - ${i + 1}" class="project-image" loading="lazy">
+                                ${imageTag(img, `${project.title} - ${i + 1}`, i > 1 && i < project.images.length - 1)}
                             </div>
                         `).join('')}
                     </div>
@@ -39,7 +83,7 @@ const CardRenderer = (() => {
             `;
         }
         if (project.images?.length === 1) {
-            return `<img src="${project.images[0]}" alt="${project.title}" class="project-image" loading="lazy">`;
+            return imageTag(project.images[0], project.title, false);
         }
         if (project.video) {
             return `<video class="project-video" autoplay muted loop playsinline><source src="${project.video}" type="video/mp4"></video>`;
@@ -101,6 +145,8 @@ const CardRenderer = (() => {
             </div>
             ${footer}${corners}
         `;
+        addFallbacks(card);
+        hydrateCarousel(card);
 
         cfg.onRender?.(card, project, index);
         return card;
