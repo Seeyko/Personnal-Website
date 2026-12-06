@@ -42,6 +42,11 @@ const server = http.createServer((req, res) => {
         url = '/blog.html';
     }
 
+    // /posts -> content.html (/contenu is its old address)
+    if (url === '/posts' || url === '/posts/' || url === '/contenu' || url === '/contenu/') {
+        url = '/content.html';
+    }
+
     // Default to index.html for root
     if (url === '/') {
         url = '/index.html';

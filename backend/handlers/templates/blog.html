@@ -157,7 +157,7 @@
 
 <main id="main-content">
   <!-- Header — same links, order and numbers as the home nav (index.html),
-       plus the blog itself, last and marked as the current page.
+       nothing marked: the blog is hidden from the menu.
        Keep in sync with frontend/blog.html (ssr_test.go checks it). -->
   <header class="header" role="banner">
     <div class="header-brand">
@@ -190,9 +190,13 @@
           <span class="nav-prefix"></span>
           <span class="nav-text" data-i18n="nav.contact">Contact</span>
         </a>
-        <a href="/blog" class="nav-link active" data-section="06" aria-current="page">
+        <a href="/things" class="nav-link" data-section="06">
           <span class="nav-prefix"></span>
-          <span class="nav-text" data-i18n="nav.writing">Writing</span>
+          <span class="nav-text" data-i18n="nav.things">Things</span>
+        </a>
+        <a href="/posts" class="nav-link" data-section="07">
+          <span class="nav-prefix"></span>
+          <span class="nav-text" data-i18n="nav.posts">Posts</span>
         </a>
       </nav>
       <!-- Theme and language switchers will be inserted here by JS -->

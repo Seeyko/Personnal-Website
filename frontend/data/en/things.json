@@ -1,0 +1,623 @@
+{
+  "intro": "The gear I actually use. Not a wishlist: what's on my desk, in the workshop, on my shelves and under my wheels.",
+  "updated": "2026-11",
+  "categories": [
+    {
+      "id": "setup",
+      "label": "Setup",
+      "hint": "Machines, desk, smart home"
+    },
+    {
+      "id": "audio",
+      "label": "Audio",
+      "hint": "Headphones and earbuds"
+    },
+    {
+      "id": "musique",
+      "label": "Music",
+      "hint": "What makes sound beyond headphones"
+    },
+    {
+      "id": "outils",
+      "label": "Tools",
+      "hint": "The workshop: what makes things"
+    },
+    {
+      "id": "gaming",
+      "label": "Gaming",
+      "hint": "Consoles and controllers, old and new"
+    },
+    {
+      "id": "sport",
+      "label": "Sport",
+      "hint": "Ways to move without leaving home"
+    },
+    {
+      "id": "skate",
+      "label": "Ride",
+      "hint": "Skate, surf, snow: things that slide"
+    },
+    {
+      "id": "photo",
+      "label": "Photo",
+      "hint": "What takes the pictures"
+    },
+    {
+      "id": "books",
+      "label": "Reading",
+      "hint": "Books that mattered"
+    },
+    {
+      "id": "objets",
+      "label": "Objects",
+      "hint": "The ones with a story"
+    },
+    {
+      "id": "maison",
+      "label": "Home",
+      "hint": "The appliances humming in the background"
+    }
+  ],
+  "items": [
+    {
+      "id": "meuble-skate",
+      "name": "Skateboard rack",
+      "brand": "Handmade",
+      "category": "skate",
+      "image": "/assets/things/meuble-skate-3d.webp",
+      "model": "/assets/things/models/meuble-skate.glb",
+      "favorite": true,
+      "mono": "≋",
+      "anim": "/assets/things/meuble-skate-3d-anim.webp",
+      "animFrames": 24
+    },
+    {
+      "id": "pc-windows",
+      "name": "Desktop PC",
+      "brand": "Self-built",
+      "category": "setup",
+      "note": "Rebuilt in 2024 in a Corsair 4000D Airflow case (RM750x PSU, H115i liquid cooler): i5-12400F, RTX 4060, MSI B660-A board, 16GB Corsair, 2TB WD_BLACK. Gaming, editing and heavy lifting.",
+      "image": "/assets/things/pc-windows.webp"
+    },
+    {
+      "id": "yamaha-clp-320",
+      "name": "Clavinova CLP-320",
+      "brand": "Yamaha",
+      "category": "musique",
+      "mono": "CLP",
+      "image": "/assets/things/yamaha-clp-320.webp"
+    },
+    {
+      "id": "burton-custom-flying-v",
+      "name": "Burton Custom Flying V 166 Wide",
+      "brand": "Burton",
+      "category": "skate",
+      "mono": "166W",
+      "image": "/assets/things/burton-custom-flying-v.webp"
+    },
+    {
+      "id": "burton-mission",
+      "name": "Burton Mission bindings",
+      "brand": "Burton",
+      "category": "skate",
+      "mono": "SNOW",
+      "image": "/assets/things/burton-mission.webp"
+    },
+    {
+      "id": "bureau-assis-debout",
+      "name": "Standing desk",
+      "brand": "Autonomous",
+      "category": "setup",
+      "mono": "AD",
+      "image": "/assets/things/bureau-assis-debout.webp",
+      "anim": "/assets/things/bureau-assis-debout-anim.webp",
+      "animFrames": 10
+    },
+    {
+      "id": "primitive-whis",
+      "name": "JB Gillet Whis deck 8.38\"",
+      "brand": "Primitive x Dragon Ball Super",
+      "category": "skate",
+      "mono": "ウイス",
+      "image": "/assets/things/primitive-whis.webp"
+    },
+    {
+      "id": "powell-anderson-heron",
+      "name": "Andy Anderson Heron Skull",
+      "brand": "Powell Peralta",
+      "category": "skate",
+      "favorite": true,
+      "mono": "AA",
+      "image": "/assets/things/powell-anderson-heron.webp"
+    },
+    {
+      "id": "enjoi-panda",
+      "name": "Enjoi Panda complete",
+      "brand": "Enjoi",
+      "category": "skate",
+      "mono": "🐼",
+      "image": "/assets/things/enjoi-panda.webp"
+    },
+    {
+      "id": "blue-tomato-white-rabbit",
+      "name": "Follow The White Rabbit deck 8.5\"",
+      "brand": "Blue Tomato",
+      "category": "skate",
+      "mono": "🐇",
+      "image": "/assets/things/blue-tomato-white-rabbit.webp"
+    },
+    {
+      "id": "powell-cab-dragon-ball",
+      "name": "Caballero Dragon Ball deck 8.25\"",
+      "brand": "Powell Peralta",
+      "category": "skate",
+      "mono": "CAB",
+      "image": "/assets/things/powell-cab-dragon-ball.webp"
+    },
+    {
+      "id": "decks-uses",
+      "name": "The worn-out decks",
+      "brand": "Element, Cliché & co",
+      "category": "skate",
+      "retired": true,
+      "mono": "×6",
+      "image": "/assets/things/decks-uses.webp"
+    },
+    {
+      "id": "mac-mini",
+      "name": "Mac mini M1",
+      "brand": "Apple",
+      "category": "setup",
+      "image": "/assets/things/mac-mini.webp"
+    },
+    {
+      "id": "philips-65pus7354",
+      "name": "65PUS7354 TV",
+      "brand": "Philips",
+      "category": "maison",
+      "since": "2020",
+      "mono": "65\"",
+      "image": "/assets/things/philips-65pus7354.webp"
+    },
+    {
+      "id": "philips-499p9",
+      "name": "Philips 499P9H",
+      "brand": "Philips",
+      "category": "setup",
+      "mono": "49\"",
+      "image": "/assets/things/philips-499p9.webp"
+    },
+    {
+      "id": "iphone-15-pro",
+      "name": "iPhone 15 Pro",
+      "brand": "Apple",
+      "category": "setup",
+      "since": "2026",
+      "image": "/assets/things/iphone-15-pro.webp"
+    },
+    {
+      "id": "sony-a6000",
+      "name": "Alpha 6000",
+      "brand": "Sony",
+      "category": "photo",
+      "note": "With the SELP1650 lens (16-50 mm f/3.5-5.6).",
+      "mono": "α6",
+      "image": "/assets/things/sony-a6000.webp"
+    },
+    {
+      "id": "cpod",
+      "name": "CPOD chair",
+      "brand": "Équilibre",
+      "category": "setup",
+      "image": "/assets/things/cpod.webp"
+    },
+    {
+      "id": "tapis-de-marche",
+      "name": "Walking pad",
+      "brand": "homeTro",
+      "category": "setup",
+      "mono": "TM",
+      "image": "/assets/things/tapis-de-marche.webp"
+    },
+    {
+      "id": "arctis-nova-pro",
+      "name": "Arctis Nova Pro Wireless",
+      "brand": "SteelSeries",
+      "category": "audio",
+      "mono": "NP",
+      "image": "/assets/things/arctis-nova-pro.webp"
+    },
+    {
+      "id": "ps5-manette",
+      "name": "PS5 controller",
+      "brand": "Sony",
+      "category": "gaming",
+      "image": "/assets/things/ps5-manette.webp"
+    },
+    {
+      "id": "switch-animal-crossing",
+      "name": "Switch Animal Crossing edition",
+      "brand": "Nintendo",
+      "category": "gaming",
+      "mono": "SW",
+      "image": "/assets/things/switch-animal-crossing.webp"
+    },
+    {
+      "id": "ps4",
+      "name": "PS4",
+      "brand": "Sony",
+      "category": "gaming",
+      "image": "/assets/things/ps4.webp"
+    },
+    {
+      "id": "berserk",
+      "name": "Berserk",
+      "brand": "Kentaro Miura",
+      "category": "books",
+      "note": "The complete collection.",
+      "mono": "BK",
+      "image": "/assets/things/berserk.webp"
+    },
+    {
+      "id": "leo-aldebaran",
+      "name": "The Worlds of Aldebaran",
+      "brand": "Leo, Rodolphe",
+      "category": "books",
+      "note": "Namibia and every series by Leo.",
+      "mono": "ALD",
+      "image": "/assets/things/leo-aldebaran.webp"
+    },
+    {
+      "id": "univers-troy",
+      "name": "The world of Troy",
+      "brand": "Arleston, Tarquin, Mourier",
+      "category": "books",
+      "note": "Every Lanfeust and Trolls of Troy.",
+      "mono": "LT",
+      "image": "/assets/things/univers-troy.webp"
+    },
+    {
+      "id": "chat-des-rues",
+      "name": "Chat des rues",
+      "brand": "Yuri Sonoda",
+      "category": "books",
+      "note": "The complete collection, all 6 volumes.",
+      "mono": "猫",
+      "image": "/assets/things/chat-des-rues.webp"
+    },
+    {
+      "id": "clan-des-otori",
+      "name": "Tales of the Otori",
+      "brand": "Stéphane Melchior, Benjamin Bachelier",
+      "category": "books",
+      "note": "The first 4 volumes.",
+      "mono": "OT",
+      "image": "/assets/things/clan-des-otori.webp"
+    },
+    {
+      "id": "vent-des-dieux",
+      "name": "Le vent des dieux",
+      "brand": "Cothias, Adamov",
+      "category": "books",
+      "mono": "風",
+      "image": "/assets/things/vent-des-dieux.webp"
+    },
+    {
+      "id": "mr-robot-red-wheelbarrow",
+      "name": "Mr. Robot: Red Wheelbarrow",
+      "brand": "Sam Esmail, Courtney Looney",
+      "category": "books",
+      "note": "Brilliant.",
+      "favorite": true,
+      "mono": "MR",
+      "image": "/assets/things/mr-robot-red-wheelbarrow.webp"
+    },
+    {
+      "id": "zabardast",
+      "name": "Zabardast",
+      "brand": "Jérôme Tanon",
+      "category": "books",
+      "mono": "ZB",
+      "image": "/assets/things/zabardast.webp"
+    },
+    {
+      "id": "tao-te-king",
+      "name": "Tao Te Ching",
+      "brand": "Lao Tzu",
+      "category": "books",
+      "mono": "道",
+      "image": "/assets/things/tao-te-king.webp"
+    },
+    {
+      "id": "in-the-buddhas-words",
+      "name": "In the Buddha's Words",
+      "brand": "Bhikkhu Bodhi",
+      "category": "books",
+      "mono": "道",
+      "image": "/assets/things/in-the-buddhas-words.webp"
+    },
+    {
+      "id": "atomic-habits",
+      "name": "Atomic Habits",
+      "brand": "James Clear",
+      "category": "books",
+      "mono": "道",
+      "image": "/assets/things/atomic-habits.webp"
+    },
+    {
+      "id": "bosch-gks-85-g",
+      "name": "GKS 85 G",
+      "brand": "Bosch Professional",
+      "category": "outils",
+      "since": "2026",
+      "image": "/assets/things/bosch-gks-85-g.webp"
+    },
+    {
+      "id": "bosch-fsn-1600",
+      "name": "FSN 1100 + 1600 guide rails",
+      "brand": "Bosch Professional",
+      "category": "outils",
+      "since": "2026",
+      "mono": "FSN",
+      "image": "/assets/things/bosch-fsn-1600.webp"
+    },
+    {
+      "id": "bosch-gsb-18v",
+      "name": "GSB 18V-55 hammer drill",
+      "brand": "Bosch Professional",
+      "category": "outils",
+      "since": "2021",
+      "mono": "GSB",
+      "image": "/assets/things/bosch-gsb-18v.webp"
+    },
+    {
+      "id": "bosch-visseuse-chocs",
+      "name": "GDR 18V-160 impact driver",
+      "brand": "Bosch Professional",
+      "category": "outils",
+      "mono": "GDR",
+      "image": "/assets/things/bosch-visseuse-chocs.webp"
+    },
+    {
+      "id": "bosch-gws-18v-10-p",
+      "name": "GWS 18V-10 PC grinder",
+      "brand": "Bosch Professional",
+      "category": "outils",
+      "since": "2021",
+      "mono": "GWS",
+      "image": "/assets/things/bosch-gws-18v-10-p.webp"
+    },
+    {
+      "id": "bosch-gss-18v-10",
+      "name": "GSS 18V-10 sander",
+      "brand": "Bosch Professional",
+      "category": "outils",
+      "since": "2021",
+      "mono": "GSS",
+      "image": "/assets/things/bosch-gss-18v-10.webp"
+    },
+    {
+      "id": "bosch-gst-160-ce",
+      "name": "GST 160 CE jigsaw",
+      "brand": "Bosch Professional",
+      "category": "outils",
+      "mono": "GST",
+      "image": "/assets/things/bosch-gst-160-ce.webp"
+    },
+    {
+      "id": "henson-al13",
+      "name": "AL13 copper razor and stand",
+      "brand": "Henson Shaving",
+      "category": "objets",
+      "mono": "AL13",
+      "image": "/assets/things/henson-al13.webp"
+    },
+    {
+      "id": "daruma",
+      "name": "Daruma",
+      "brand": "Daruma.com",
+      "category": "objets",
+      "image": "/assets/things/daruma.webp"
+    },
+    {
+      "id": "xbox-360",
+      "name": "Xbox 360",
+      "brand": "Microsoft",
+      "category": "gaming",
+      "image": "/assets/things/xbox-360.webp"
+    },
+    {
+      "id": "game-boy-color",
+      "name": "Game Boy Color",
+      "brand": "Nintendo",
+      "category": "gaming",
+      "image": "/assets/things/game-boy-color.webp"
+    },
+    {
+      "id": "manette-pro-switch",
+      "name": "Switch Pro Controller",
+      "brand": "Nintendo",
+      "category": "gaming",
+      "mono": "PRO",
+      "image": "/assets/things/manette-pro-switch.webp"
+    },
+    {
+      "id": "tintin",
+      "name": "Tintin",
+      "brand": "Hergé",
+      "category": "books",
+      "mono": "TT",
+      "image": "/assets/things/tintin.webp"
+    },
+    {
+      "id": "asterix",
+      "name": "Asterix",
+      "brand": "Goscinny, Uderzo",
+      "category": "books",
+      "mono": "AX",
+      "image": "/assets/things/asterix.webp"
+    },
+    {
+      "id": "polars",
+      "name": "Crime novels",
+      "brand": "Läckberg, Kepler, Lagercrantz, Kellerman",
+      "category": "books",
+      "mono": "⌕",
+      "image": "/assets/things/polars.webp"
+    },
+    {
+      "id": "logitech-g610",
+      "name": "G610 keyboard",
+      "brand": "Logitech",
+      "category": "setup",
+      "image": "/assets/things/logitech-g610.webp"
+    },
+    {
+      "id": "logitech-mx-vertical",
+      "name": "MX Vertical mouse",
+      "brand": "Logitech",
+      "category": "setup",
+      "since": "2024",
+      "mono": "MX",
+      "image": "/assets/things/logitech-mx-vertical.webp"
+    },
+    {
+      "id": "logitech-g602",
+      "name": "G602 mouse",
+      "brand": "Logitech",
+      "category": "setup",
+      "mono": "G602",
+      "image": "/assets/things/logitech-g602.webp"
+    },
+    {
+      "id": "airpods",
+      "name": "AirPods",
+      "brand": "Apple",
+      "category": "audio",
+      "image": "/assets/things/airpods.webp"
+    },
+    {
+      "id": "whoop",
+      "name": "Whoop",
+      "brand": "Whoop",
+      "category": "sport",
+      "note": "No longer worn: it wasn't giving me much anymore.",
+      "retired": true,
+      "image": "/assets/things/whoop.webp"
+    },
+    {
+      "id": "limitless",
+      "name": "Limitless pendant",
+      "brand": "Limitless",
+      "category": "objets",
+      "note": "No longer worn: the product was discontinued.",
+      "retired": true,
+      "image": "/assets/things/limitless.webp"
+    },
+    {
+      "id": "dakine-low-roller",
+      "name": "Low Roller bag",
+      "brand": "Dakine",
+      "category": "skate",
+      "mono": "BAG",
+      "image": "/assets/things/dakine-low-roller.webp"
+    },
+    {
+      "id": "ssd-externe-samsung",
+      "name": "External SSD 1TB",
+      "brand": "Samsung",
+      "category": "setup",
+      "note": "Plugged into the Mac mini through a USB-C hub.",
+      "mono": "SSD"
+    },
+    {
+      "id": "switch-ethernet",
+      "name": "Ethernet switch",
+      "brand": "",
+      "category": "setup",
+      "note": "A Christmas present from Victor.",
+      "mono": "ETH",
+      "image": "/assets/things/switch-ethernet.webp"
+    },
+    {
+      "id": "raspberry-pi-3",
+      "name": "Raspberry Pi 3",
+      "brand": "Raspberry Pi",
+      "category": "setup",
+      "since": "2017",
+      "image": "/assets/things/raspberry-pi-3.webp"
+    },
+    {
+      "id": "hp-deskjet-2710",
+      "name": "DeskJet 2710",
+      "brand": "HP",
+      "category": "setup",
+      "mono": "DJ",
+      "image": "/assets/things/hp-deskjet-2710.webp"
+    },
+    {
+      "id": "bosch-marteau",
+      "name": "1600A0116BT hammer",
+      "brand": "Bosch Professional",
+      "category": "outils",
+      "mono": "HAM",
+      "image": "/assets/things/bosch-marteau.webp"
+    },
+    {
+      "id": "bosch-niveau-25",
+      "name": "25 cm magnetic level",
+      "brand": "Bosch Professional",
+      "category": "outils",
+      "mono": "LVL",
+      "image": "/assets/things/bosch-niveau-25.webp"
+    },
+    {
+      "id": "tajima-scie-japonaise",
+      "name": "265 mm Japanese saw",
+      "brand": "Tajima",
+      "category": "outils",
+      "mono": "鋸",
+      "image": "/assets/things/tajima-scie-japonaise.webp"
+    },
+    {
+      "id": "bosch-gms-120",
+      "name": "GMS 120 detector",
+      "brand": "Bosch Professional",
+      "category": "outils",
+      "mono": "GMS",
+      "image": "/assets/things/bosch-gms-120.webp"
+    },
+    {
+      "id": "anneaux-cts",
+      "name": "CTS rings",
+      "brand": "Christophe Carrio",
+      "category": "sport",
+      "note": "Black.",
+      "mono": "CTS"
+    },
+    {
+      "id": "olaian-sws500",
+      "name": "SWS500 wetsuit",
+      "brand": "Olaian",
+      "category": "skate",
+      "note": "3 mm.",
+      "mono": "SURF"
+    },
+    {
+      "id": "airtags",
+      "name": "AirTags",
+      "brand": "Apple",
+      "category": "objets",
+      "mono": "×4",
+      "image": "/assets/things/airtags.webp"
+    },
+    {
+      "id": "panasonic-er-gp82",
+      "name": "ER-GP82 trimmer",
+      "brand": "Panasonic",
+      "category": "objets",
+      "mono": "GP82",
+      "image": "/assets/things/panasonic-er-gp82.webp"
+    }
+  ]
+}

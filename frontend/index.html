@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tom Andrieu — Product Builder · Transformation IA</title>
-  <meta name="description" content="Product builder depuis 8 ans. Ce qui m'anime : aider la société à se restructurer autour de ce que l'IA peut nous apporter, plutôt que de juste aller plus vite." />
+  <title>Tom Andrieu · Cofondateur d'Alcoria</title>
+  <meta name="description" content="Product builder depuis 8 ans, cofondateur d'Alcoria avec Gabriel Desbouis. On aide les entreprises autour d'Avignon à faire entrer l'IA dans leur travail, de l'audit aux outils sur mesure." />
 
   <!-- Favicon (swapped per-theme by theme-manager.js). Defaults to the default
        theme's icon so the common case doesn't fetch a second, unused favicon. -->
@@ -14,28 +14,37 @@
   <link rel="apple-touch-icon" href="/assets/brand/avatar-512.png" />
 
   <!-- Social / Open Graph -->
-  <meta property="og:title" content="Tom Andrieu — Product Builder · Transformation IA" />
-  <meta property="og:description" content="Product builder depuis 8 ans. Ce qui m'anime : aider la société à se restructurer autour de ce que l'IA peut nous apporter, plutôt que de juste aller plus vite." />
-  <meta property="og:image" content="https://tomandrieu.com/assets/brand/og-image.png" />
+  <meta property="og:title" content="Tom Andrieu · Cofondateur d'Alcoria" />
+  <meta property="og:description" content="Product builder depuis 8 ans, cofondateur d'Alcoria avec Gabriel Desbouis. On aide les entreprises autour d'Avignon à faire entrer l'IA dans leur travail, de l'audit aux outils sur mesure." />
+  <meta property="og:image" content="https://tomandrieu.com/assets/brand/og-image.png?v=2026-11-05d" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Les quatre projets de Tom Andrieu (Ride My Park, Skoolbook, Teach Tools, GyroDex) en cartes 3D, et Blip, la mascotte curseur en voxels." />
+  <!-- og-motion : l'image ci-dessus est la dernière image de cette vidéo (tools/og-motion). -->
+  <meta property="og:video" content="https://tomandrieu.com/assets/brand/og-motion.mp4" />
+  <meta property="og:video:secure_url" content="https://tomandrieu.com/assets/brand/og-motion.mp4" />
+  <meta property="og:video:type" content="video/mp4" />
+  <meta property="og:video:width" content="1920" />
+  <meta property="og:video:height" content="1080" />
   <meta property="og:url" content="https://tomandrieu.com" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://tomandrieu.com/assets/brand/og-image.png" />
+  <meta name="twitter:image" content="https://tomandrieu.com/assets/brand/og-image.png?v=2026-11-05d" />
 
   <!-- PostHog Analytics (centralized) -->
   <script src="/js/analytics.js"></script>
 
   <!-- Base Styles (always loaded) -->
-  <link rel="stylesheet" href="/css/base.css?v=2026-10-05" />
+  <link rel="stylesheet" href="/css/base.css?v=2026-12-06" />
 
   <!-- CRO Styles (conversion optimization) -->
-  <link rel="stylesheet" href="/css/cro.css" />
+  <link rel="stylesheet" href="/css/cro.css?v=2026-10-15-perf" />
 
   <!-- Timeline Styles -->
-  <link rel="stylesheet" href="/css/timeline.css?v=2026-10-05" />
+  <link rel="stylesheet" href="/css/timeline.css?v=2026-12-06" />
 
   <!-- Site footer ("cd ~" home scene) -->
-  <link rel="stylesheet" href="/css/site-footer.css?v=2026-10-05.2" />
+  <link rel="stylesheet" href="/css/site-footer.css?v=2026-10-06" />
 
   <!-- Theme Switcher UI Styles -->
   <link rel="stylesheet" href="/css/theme-switcher.css" />
@@ -50,7 +59,7 @@
   <link id="theme-css" rel="stylesheet" href="" />
 
   <!-- Blip Cursor (mascot pointer, all themes) -->
-  <link rel="stylesheet" href="/css/blip-cursor.css" />
+  <link rel="stylesheet" href="/css/blip-cursor.css?v=2026-10-15-perf" />
 
   <!-- Fonts — self-hosted (DM Sans, JetBrains Mono, VT323, Playfair Display,
        Architects Daughter, Roboto Mono). Served locally so the page has no
@@ -134,6 +143,22 @@
   <div class="loading-spinner"></div>
   <div class="loading-text" data-i18n="ui.loading">Loading...</div>
 </div>
+<script>
+  // Boot intro (blip-swarm.js) owns this loader: paint it in the theme's own
+  // background and drop the spinner right away, before the first frame, so a
+  // cream "Loading..." never flashes. Reduced motion keeps the classic loader.
+  (function () {
+    var bg = { 'default': '#f8f7f4', terminal: '#0a0a0a', blueprint: '#003366', retro90s: '#c0c0c0', fps: '#3a6896' };
+    var t = null;
+    try { t = new URLSearchParams(location.search).get('theme'); } catch (e) {}
+    if (!bg[t]) { try { t = localStorage.getItem('portfolio_theme'); } catch (e) { t = null; } }
+    if (!bg[t]) t = 'default';
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var l = document.getElementById('loading-screen');
+    l.className = 'bs-on';
+    l.style.background = bg[t];
+  })();
+</script>
 <!-- Theme Overlay (CRT/Blueprint grid - styled by theme CSS) -->
 <div id="theme-overlay" class="theme-overlay"></div>
 
@@ -199,6 +224,14 @@
         <a href="#contact" class="nav-link" data-section="05">
           <span class="nav-prefix"></span>
           <span class="nav-text" data-i18n="nav.contact">Contact</span>
+        </a>
+        <a href="/things" class="nav-link" data-section="06">
+          <span class="nav-prefix"></span>
+          <span class="nav-text" data-i18n="nav.things">Things</span>
+        </a>
+        <a href="/posts" class="nav-link" data-section="07">
+          <span class="nav-prefix"></span>
+          <span class="nav-text" data-i18n="nav.posts">Posts</span>
         </a>
       </nav>
       <!-- Theme and language switchers will be inserted here by JS -->
@@ -291,7 +324,7 @@
 
       <div class="hero-subtitle hero-quote">
         <span class="annotation-mark hero-quote-mark-open"></span>
-        <p class="hero-quote-paragraph" data-i18n="hero.quote">Je code depuis 8 ans. Mon métier, c'est de construire des produits. L'IA n'a pas changé ce métier, elle a changé qui peut le faire et à quelle vitesse. À force de construire avec elle, j'ai commencé à aider d'autres équipes à l'intégrer dans leur quotidien. Même métier, deux angles.</p>
+        <p class="hero-quote-paragraph" data-i18n="hero.quote">Je construis des produits depuis 8 ans. Fin 2026, j'ai quitté mon poste pour monter Alcoria avec Gabriel. On va dans les entreprises autour d'Avignon, on regarde comment les équipes travaillent et on cherche avec elles où l'IA aide vraiment. Je ne crois pas qu'on s'en sortira en faisant la même chose plus vite. L'IA nous donne l'occasion de repartir d'une feuille blanche, et j'ai envie qu'on la saisisse ensemble.</p>
         <span class="annotation-mark hero-quote-mark-close"></span>
         <p class="hero-signature">— <span data-i18n="hero.signature">Tom</span></p>
       </div>
@@ -411,6 +444,8 @@
         <span class="section-prompt">$</span>
         <h2 class="section-title" data-glitch="HISTORY" data-i18n="sections.history">HISTORY</h2>
       </div>
+      <!-- Filled from git-history.json config.subtitle -->
+      <p class="git-timeline-subtitle"></p>
       <div class="section-divider">═══════════════════════════════════════════════════════</div>
     </div>
 
@@ -489,7 +524,7 @@
   </section>
 
   <!-- Footer — "cd ~": the page ends at home. The painted scene at the bottom is
-       a keyed video whose sky is transparent, so the page background becomes its
+       a keyed still whose sky is transparent, so the page background becomes its
        sky. site-footer.js composites it in WebGL. -->
   <footer class="site-footer" id="site-footer">
     <svg class="sf-sprite" width="0" height="0" aria-hidden="true" focusable="false">
@@ -541,7 +576,7 @@
               <span class="sf-blip" aria-hidden="true"></span>
               <span class="sf-wordmark-text">TOM ANDRIEU<span class="sf-cursor" aria-hidden="true"></span></span>
             </a>
-            <p class="sf-role" data-content="meta.title">Product Builder · Transformation IA</p>
+            <p class="sf-role" data-content="meta.title">Product Builder · Cofondateur d'Alcoria</p>
             <div class="sf-socials">
               <a class="sf-social" href="https://github.com/Seeyko" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                 <svg class="sf-icon" aria-hidden="true"><use href="#sf-i-github"/></svg>
@@ -569,7 +604,6 @@
           <nav class="sf-col" aria-labelledby="sf-col-elsewhere" data-sf-reveal style="--sf-i:2">
             <h3 class="sf-col-title" id="sf-col-elsewhere" data-i18n="footer.colElsewhere">Ailleurs</h3>
             <ul class="sf-links">
-              <li><a class="sf-link" href="/blog" data-i18n="nav.blog">Blog</a></li>
               <li><a class="sf-link" href="https://github.com/Seeyko" target="_blank" rel="noopener noreferrer">GitHub<svg class="sf-icon sf-ext" aria-hidden="true"><use href="#sf-i-ext"/></svg></a></li>
               <li><a class="sf-link" href="https://www.linkedin.com/in/andrieu-tom" target="_blank" rel="noopener noreferrer">LinkedIn<svg class="sf-icon sf-ext" aria-hidden="true"><use href="#sf-i-ext"/></svg></a></li>
             </ul>
@@ -601,9 +635,9 @@
     </div>
 
     <div class="sf-scene" id="sf-scene">
-      <div class="sf-scene-art" role="img" aria-label="Illustration animée : une maison au bord de la mer, une famille et deux chats dans le jardin.">
+      <div class="sf-scene-art" role="img" aria-label="Illustration : une maison au bord de la mer, une famille et deux chats dans le jardin.">
         <!-- src/srcset set by site-footer.js when the footer gets close (theme's own painting) -->
-        <img class="sf-scene-poster" alt="" decoding="async" sizes="100vw" width="1792" height="748" />
+        <img class="sf-scene-poster" alt="" decoding="async" sizes="100vw" width="1792" height="1008" />
         <canvas class="sf-scene-canvas"></canvas>
       </div>
     </div>
@@ -620,16 +654,20 @@
 <!-- Core Modules (new architecture) -->
 <script src="/js/core/utils.js"></script>
 <script src="/js/core/content-loader.js"></script>
-<script src="/js/core/card-renderer.js"></script>
+<script src="/js/core/card-renderer.js?v=2026-10-16"></script>
 <script src="/js/core/carousel.js"></script>
 <script src="/js/core/scroll-effects.js?v=2026-10-05"></script>
 <script src="/js/core/effects/cursor-tracker.js"></script>
 <script src="/js/core/effects/header-scroll.js"></script>
 <script src="/js/core/effects/mobile-menu.js"></script>
 <script src="/js/core/effects/konami.js"></script>
-<script src="/js/core/effects/sfx.js"></script>
-<script src="/js/core/effects/blip-cursor.js"></script>
-<script src="/js/core/effects/cathode-guide.js?v=2026-10-05"></script>
+<script src="/js/core/effects/sfx.js?v=2026-10-15"></script>
+<script src="/js/core/effects/blip-cursor.js?v=2026-10-15-perf"></script>
+<script src="/js/core/effects/cursor-sprites.js?v=2026-10-15"></script>
+<script src="/js/core/effects/data-trail.js?v=2026-10-15-perf"></script>
+<script src="/js/core/effects/blip-swarm.js?v=2026-10-15-perf"></script>
+<script src="/js/core/effects/blip-draw.js?v=2026-10-15-perf"></script>
+<script src="/js/core/effects/cathode-guide.js?v=2026-10-15-perf"></script>
 <script>
   document.readyState === 'loading'
     ? document.addEventListener('DOMContentLoaded', CathodeGuide.init)
@@ -638,23 +676,23 @@
 <script src="/js/core/theme-init.js?v=2026-10-05"></script>
 
 <!-- Git Timeline -->
-<script src="/js/git-timeline.js?v=2026-10-05"></script>
+<script src="/js/git-timeline.js?v=2026-12-06"></script>
 
 <!-- i18n / Language Manager -->
 <script src="/i18n/language-manager.js?v=2026-10-05"></script>
 
 <!-- Theme Manager (loads before language-switcher for correct order) -->
-<script src="/js/theme-manager.js?v=2026-10-05"></script>
+<script src="/js/theme-manager.js?v=2026-11-09"></script>
 
 <!-- Language Switcher UI -->
 <script src="/i18n/language-switcher.js?v=2026-10-05"></script>
 
 <!-- CRO Scripts (conversion optimization) -->
-<script src="/js/cro.js"></script>
+<script src="/js/cro.js?v=2026-10-15-perf"></script>
 
-<!-- Site footer: clock, copy e-mail, WebGL home scene (its video loads only near the footer).
+<!-- Site footer: clock, copy e-mail, WebGL home scene (its still loads only near the footer).
      ?v= : .js is cached as immutable for a year, bump it when the file changes. -->
-<script src="/js/components/site-footer.js?v=2026-10-06"></script>
+<script src="/js/components/site-footer.js?v=2026-12-06"></script>
 
 <!-- Theme JS (dynamically loaded) -->
 <script id="theme-js" src=""></script>
@@ -678,6 +716,7 @@
 </script>
 <script>
   if (window.BlipCursor) BlipCursor.init();
+  if (window.BlipDraw) BlipDraw.init();
 </script>
 </body>
 </html>

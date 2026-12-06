@@ -1,7 +1,7 @@
 {
   "config": {
     "title": "PARCOURS",
-    "subtitle": "D'étudiant à Lead",
+    "subtitle": "From dumb guy to founder",
     "startYear": 2017,
     "endYear": 2027
   },
@@ -185,7 +185,7 @@
       "name": "CBA Informatique",
       "type": "work",
       "startDate": "2024-07",
-      "endDate": "ongoing",
+      "endDate": "2026-12",
       "commits": [
         {
           "hash": "cba2024",
@@ -209,20 +209,49 @@
         {
           "hash": "cba2026pa",
           "date": "2026-04",
-          "message": "Mission Platform Architect : Plateforme & IA Agentique (6 mois)",
+          "message": "Mission Platform Architect : Plateforme & IA Agentique (8 mois)",
           "author": "CBA Informatique Liberale",
           "details": {
             "title": "AI Platform Architect",
             "markerLabel": "AI Platform Architect",
             "company": "CBA Informatique Liberale",
             "location": "Avignon, France",
-            "dateRange": "Avr 2026 → Sept 2026",
-            "description": "En parallèle du Lead Front-End : architecture IA agentique et plateforme interne (MnM). Une centaine de personnes formées aux LLM.",
+            "dateRange": "Avr 2026 → Nov 2026",
+            "description": "En parallèle du Lead Front-End : architecture IA agentique et plateforme interne (MnM). La majorité des employés formés aux LLM, avec Gabriel Desbouis.",
             "tags": [
               "IA Agentique",
               "Platform Engineering",
               "LLM & Formation",
               "Developer Experience"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "alcoria",
+      "name": "Alcoria",
+      "type": "work",
+      "brand": "alcoria",
+      "startDate": "2026-12",
+      "endDate": "ongoing",
+      "commits": [
+        {
+          "hash": "alc2026",
+          "date": "2026-12",
+          "message": "Cofondation d'Alcoria avec Gabriel Desbouis",
+          "author": "Alcoria",
+          "details": {
+            "title": "Cofondateur",
+            "markerLabel": "Alcoria",
+            "company": "Alcoria",
+            "location": "Avignon, France",
+            "description": "On fait entrer l'IA dans les entreprises du Vaucluse, des Bouches-du-Rhône et du Gard. On commence par un audit sur place, puis on développe les outils sur mesure et on forme les équipes à s'en servir.",
+            "tags": [
+              "Audit",
+              "Développement sur mesure",
+              "Agents IA",
+              "Formation"
             ]
           }
         }

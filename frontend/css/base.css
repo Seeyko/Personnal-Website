@@ -204,6 +204,23 @@ section,
   transition: filter 0.5s ease;
 }
 
+/* Badge for projects that are no longer maintained (status: "archived") */
+.project-status-badge {
+  display: inline-block;
+  align-self: flex-start;
+  width: fit-content;
+  margin-bottom: 0.4rem;
+  padding: 0.1em 0.6em;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  line-height: 1.6;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+}
+
 /* ─── Carousel Base ─── */
 .project-carousel {
   position: relative;
@@ -877,3 +894,18 @@ body[data-theme="retro90s"] .heart-stage::after { display: none; }
   .heart-experiment-caption { opacity: 0.4; }
 }
 
+
+/* ─── /now: older entries (now.json "earlier") stack under the current card ─── */
+.now-card-earlier {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+/* ─── Timeline subtitle (git-history.json config.subtitle) ─── */
+.git-timeline-subtitle {
+  margin: 0.5rem 0 0;
+  font-size: 1rem;
+  opacity: 0.7;
+}
+.git-timeline-subtitle:empty {
+  display: none;
+}

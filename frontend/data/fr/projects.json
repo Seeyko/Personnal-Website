@@ -1,5 +1,24 @@
 [
   {
+    "id": "alcoria",
+    "title": "Alcoria",
+    "description": "La société que je monte avec Gabriel près d'Avignon. On fait un audit de l'entreprise, puis on développe les outils sur mesure qui y font entrer l'IA. On forme aussi les équipes à s'en servir.",
+    "type": "AUDIT & DÉVELOPPEMENT IA",
+    "url": "https://alcoria.fr",
+    "images": [
+      "/assets/alcoria-accueil.webp",
+      "/assets/alcoria-offre.webp",
+      "/assets/alcoria-audit.webp",
+      "/assets/alcoria-formation.webp"
+    ],
+    "tags": [
+      "IA",
+      "Audit",
+      "Sur mesure",
+      "Avignon"
+    ]
+  },
+  {
     "id": "ride-my-park",
     "title": "Ride My Park",
     "description": "La carte des spots. 30K skateparks, street spots, pumptracks. En 2026 je l'ai refaite de zéro : React + Go, codée avec l'IA.",
@@ -30,11 +49,52 @@
     ]
   },
   {
+    "id": "ciboulot",
+    "title": "Ciboulot",
+    "description": "Le système derrière Popote, Marmotti et Méli. Ce qu'on dit à Siri, à Claude ou aux apps va dans une seule mémoire, et chaque app en montre un bout.",
+    "type": "SYSTÈME IA",
+    "url": "https://ciboulot.tomandrieu.com",
+    "images": [
+      "/assets/ciboulot-systeme.webp",
+      "/assets/ciboulot-popote.webp",
+      "/assets/ciboulot-marmotti.webp",
+      "/assets/ciboulot-meli.webp",
+      "/assets/ciboulot-popote-avis.webp",
+      "/assets/ciboulot-marmotti-liste.webp",
+      "/assets/ciboulot-meli-semaine.webp"
+    ],
+    "tags": [
+      "IA",
+      "SwiftUI",
+      "Bun",
+      "MCP"
+    ]
+  },
+  {
+    "id": "my-little-garden",
+    "title": "My Little Garden",
+    "description": "Une app iOS de rééducation du périnée, pendant la grossesse et après bébé. 7 minutes par jour, guidées à la voix, dans un jardin peint à l'aquarelle.",
+    "type": "APP iOS",
+    "url": "https://mylittlegarden.tomandrieu.com",
+    "images": [
+      "/assets/my-little-garden-jardin.webp",
+      "/assets/my-little-garden-app-fr.webp",
+      "/assets/my-little-garden-grenouille-fr.webp"
+    ],
+    "tags": [
+      "SwiftUI",
+      "iOS",
+      "Santé",
+      "Aquarelle"
+    ]
+  },
+  {
     "id": "skoolbook",
     "title": "Skoolbook",
     "description": "Skoolbook, c'est une appli que j'ai construite avec ma conjointe instit. L'idée : simplifier la gestion des bibliothèques de classe. Les profs peuvent suivre les emprunts facilement, et les élèves gèrent leurs livres en autonomie.",
     "type": "APPLICATION WEB",
-    "url": "https://skoolbook.fr",
+    "url": "https://skoolbook.tomandrieu.com",
+    "status": "archived",
     "images": [
       "/assets/skoolbook-landing-page.png",
       "/assets/skoolbook-class-books.png",
@@ -52,7 +112,8 @@
     "title": "Teach Tools",
     "description": "Des outils pour les profs. Génère des exercices et des images grâce à l'IA. Simple et pratique pour le quotidien.",
     "type": "OUTIL IA",
-    "url": "https://teach-tools.com",
+    "url": "https://teach-tools.tomandrieu.com",
+    "status": "archived",
     "images": [
       "/assets/teach-tools-exercise-generation.png",
       "/assets/teach-tools-image-generation.png",

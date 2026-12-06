@@ -15,7 +15,7 @@ const ThemeManager = (() => {
     // nginx serves .js and .css as immutable for a year: bump this whenever a
     // theme's JS or CSS changes, or visitors keep the old file (the pages version
     // this script too).
-    const ASSET_VERSION = '2026-10-05';
+    const ASSET_VERSION = '2026-11-09';
     const STORAGE_KEY = 'portfolio_theme';
     const SCROLL_KEY = 'portfolio_scroll';
     let currentThemeId = null;
@@ -35,6 +35,9 @@ const ThemeManager = (() => {
         if (loadingFallback) { clearTimeout(loadingFallback); loadingFallback = null; }
         if (loadingHidden) return;
         loadingHidden = true;
+        // The boot intro (blip-swarm.js) dissolves the loader itself, as its
+        // swarm of cursors draws the page.
+        if (window.BlipSwarm?.takeOver?.()) { document.body.classList.remove('loading'); return; }
         const el = document.getElementById('loading-screen');
         if (el) { el.classList.add('hidden'); setTimeout(() => el.remove(), 500); }
         document.body.classList.remove('loading');

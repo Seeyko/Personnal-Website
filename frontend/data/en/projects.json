@@ -1,5 +1,24 @@
 [
   {
+    "id": "alcoria",
+    "title": "Alcoria",
+    "description": "The company I'm starting with Gabriel near Avignon. We audit the company, then build the custom tools that bring AI into it. We also train the teams to use them.",
+    "type": "AI AUDIT & DEVELOPMENT",
+    "url": "https://alcoria.fr",
+    "images": [
+      "/assets/alcoria-accueil.webp",
+      "/assets/alcoria-offre.webp",
+      "/assets/alcoria-audit.webp",
+      "/assets/alcoria-formation.webp"
+    ],
+    "tags": [
+      "AI",
+      "Audit",
+      "Custom",
+      "Avignon"
+    ]
+  },
+  {
     "id": "ride-my-park",
     "title": "Ride My Park",
     "description": "The spot map. 30K skateparks, street spots, pumptracks. Rebuilt from scratch in 2026: React + Go, coded with AI.",
@@ -30,11 +49,52 @@
     ]
   },
   {
+    "id": "ciboulot",
+    "title": "Ciboulot",
+    "description": "The system behind Popote, Marmotti and Méli. What we tell Siri, Claude or the apps goes into one shared memory, and each app shows a slice of it.",
+    "type": "AI SYSTEM",
+    "url": "https://ciboulot.tomandrieu.com",
+    "images": [
+      "/assets/ciboulot-systeme.webp",
+      "/assets/ciboulot-popote.webp",
+      "/assets/ciboulot-marmotti.webp",
+      "/assets/ciboulot-meli.webp",
+      "/assets/ciboulot-popote-avis.webp",
+      "/assets/ciboulot-marmotti-liste.webp",
+      "/assets/ciboulot-meli-semaine.webp"
+    ],
+    "tags": [
+      "AI",
+      "SwiftUI",
+      "Bun",
+      "MCP"
+    ]
+  },
+  {
+    "id": "my-little-garden",
+    "title": "My Little Garden",
+    "description": "An iOS app for pelvic floor rehab, during pregnancy and after the baby. 7 minutes a day, voice-guided, in a garden painted in watercolour.",
+    "type": "iOS APP",
+    "url": "https://mylittlegarden.tomandrieu.com",
+    "images": [
+      "/assets/my-little-garden-jardin.webp",
+      "/assets/my-little-garden-app-en.webp",
+      "/assets/my-little-garden-grenouille-en.webp"
+    ],
+    "tags": [
+      "SwiftUI",
+      "iOS",
+      "Health",
+      "Watercolour"
+    ]
+  },
+  {
     "id": "skoolbook",
     "title": "Skoolbook",
     "description": "Skoolbook is a platform I designed with my partner, a school teacher, to optimize school library management. It offers an intuitive interface for teachers, simplifies book loan tracking, and encourages student autonomy.",
     "type": "WEB APPLICATION",
-    "url": "https://skoolbook.fr",
+    "url": "https://skoolbook.tomandrieu.com",
+    "status": "archived",
     "images": [
       "/assets/skoolbook-landing-page.png",
       "/assets/skoolbook-class-books.png",
@@ -52,7 +112,8 @@
     "title": "Teach Tools",
     "description": "A digital teaching assistant with innovative tools to simplify teachers' daily work. Generate exercises and images using AI.",
     "type": "AI TOOL",
-    "url": "https://teach-tools.com",
+    "url": "https://teach-tools.tomandrieu.com",
+    "status": "archived",
     "images": [
       "/assets/teach-tools-exercise-generation.png",
       "/assets/teach-tools-image-generation.png",
