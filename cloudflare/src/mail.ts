@@ -50,7 +50,7 @@ export function plusAddress(forwardTo: string, recipient: string): string {
   return tag && domain ? `${user}+${tag}@${domain}` : forwardTo;
 }
 
-const ADDRESS = /^[^\s@<>"]+@[A-Za-z0-9.-]+$/;
+const ADDRESS = /^[A-Za-z0-9!#$%&'*+/=?^_`{|}~.-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/;
 const headerAddr = (v: string | undefined) => (v && ADDRESS.test(v) ? v : '');
 const safeFilename = (v: string | null | undefined) => (v || 'piece-jointe').replace(/[\r\n"\\/]/g, '_').slice(0, 120);
 const safeType = (v: string | undefined) => (v && /^[\w.+-]+\/[\w.+-]+$/.test(v) ? v : 'application/octet-stream');
