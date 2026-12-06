@@ -71,7 +71,8 @@ export async function getArticleHandler(req: Request, env: Env, ctx: ExecutionCo
       return full();
     }
     default:
-      return full();
+      // Unknown visibility (typo in the front matter): deny rather than publish.
+      return json({ error: 'access_denied' }, 403);
   }
 }
 

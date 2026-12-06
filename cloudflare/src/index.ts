@@ -89,7 +89,13 @@ async function staticSite(req: Request, env: Env, path: string): Promise<Respons
   if (/^\/contenu\/?$/.test(path)) return Response.redirect(new URL('/posts', req.url).toString(), 301);
   if (env.ADMIN_SECRET_PATH && path === `/${env.ADMIN_SECRET_PATH}`) return asset(req, env, '/admin.html', ADMIN_PAGE_HEADERS);
   // Internal copies of the article images are only served through /api/articles/<slug>/image/<file>.
-  if (path.startsWith('/__articles/')) return asset(req, env, '/index.html');
+  let decoded = path;
+  try {
+    decoded = decodeURIComponent(path);
+  } catch {
+    /* keep the raw path */
+  }
+  if (/^\/+__articles(\/|$)/i.test(decoded)) return asset(req, env, '/index.html');
 
   let res = await env.ASSETS.fetch(req);
   if (res.status === 404 && path.endsWith('/')) res = await asset(req, env, path + 'index.html');

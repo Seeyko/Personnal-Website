@@ -22,6 +22,7 @@ export function json(body: unknown, status = 200, headers: Record<string, string
   });
 }
 
+/** Client IP as set by Cloudflare (clients can't forge it, unlike X-Forwarded-For). */
 export function clientIP(req: Request): string {
-  return req.headers.get('CF-Connecting-IP') || req.headers.get('X-Forwarded-For')?.split(',')[0].trim() || '';
+  return req.headers.get('CF-Connecting-IP') || 'unknown';
 }

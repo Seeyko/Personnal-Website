@@ -135,3 +135,31 @@ describe('routing', () => {
     expect(await res.json()).toMatchObject({ error: 'not_found', path: '/api/nothing' });
   });
 });
+
+describe('security', () => {
+  it('locks unlock attempts after 10 failures spread over several minutes', async () => {
+    const { recordFailure, checkRequest, UNLOCK_LIMIT } = await import('../src/ratelimit');
+    const key = 'unlock:9.9.9.9:secret';
+    const realNow = Date.now;
+    let t = realNow();
+    Date.now = () => t;
+    try {
+      let locked = false;
+      for (let i = 0; i < 10; i++) {
+        locked = (await recordFailure(DB, key, UNLOCK_LIMIT)).locked;
+        t += 20_000; // 3 per minute: never throttled, still locked at the 10th
+      }
+      expect(locked).toBe(true);
+      expect(await checkRequest(DB, key, UNLOCK_LIMIT)).toMatchObject({ allowed: false, reason: 'locked_out' });
+    } finally {
+      Date.now = realNow;
+    }
+  });
+
+  it('internal image copies are not reachable directly, even encoded', async () => {
+    for (const p of ['/__articles/bonjour/cover.png', '/%5F%5Farticles/bonjour/cover.png', '//__articles/bonjour/cover.png']) {
+      const res = await call(p);
+      expect(res.headers.get('Content-Type') || '').not.toContain('image');
+    }
+  });
+});
