@@ -103,6 +103,54 @@ const ContentLoader = (() => {
         return nowData;
     }
 
+    // Fills a .now-paragraph element from typed segments (text | link).
+    function fillNowParagraph(host, segments) {
+        host.textContent = '';
+        segments.forEach(seg => {
+            if (seg && typeof seg.text === 'string') {
+                host.appendChild(document.createTextNode(seg.text));
+            } else if (seg && seg.link && seg.link.url && seg.link.text) {
+                const a = document.createElement('a');
+                a.className = 'now-inline-link';
+                a.href = seg.link.url;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.textContent = seg.link.text;
+                host.appendChild(a);
+            }
+        });
+    }
+
+    // Older /now entries (nowData.earlier) are shown as extra cards after the
+    // current one. Each is a clone of the main card, so every theme styles it
+    // the same way; ids and i18n hooks are stripped so nothing overwrites it.
+    function renderEarlierNow(mainCard) {
+        if (!mainCard) return;
+        const container = mainCard.parentElement;
+        container.querySelectorAll('.now-card-earlier').forEach(el => el.remove());
+        if (!Array.isArray(nowData.earlier)) return;
+
+        let anchor = mainCard;
+        nowData.earlier.forEach(entry => {
+            if (!entry || !Array.isArray(entry.paragraph)) return;
+            const card = mainCard.cloneNode(true);
+            card.classList.add('now-card-earlier');
+            card.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+            card.querySelectorAll('[data-i18n], [data-content]').forEach(el => {
+                el.removeAttribute('data-i18n');
+                el.removeAttribute('data-content');
+            });
+            const title = card.querySelector('.card-title');
+            if (title) title.textContent = entry.headerLabel || '';
+            const date = card.querySelector('.now-date');
+            if (date) date.textContent = entry.date || '';
+            const para = card.querySelector('.now-paragraph');
+            if (para) fillNowParagraph(para, entry.paragraph);
+            anchor.after(card);
+            anchor = card;
+        });
+    }
+
     function populateNow() {
         if (!nowData) return;
 
@@ -113,20 +161,8 @@ const ContentLoader = (() => {
         // Built with safe DOM APIs (no innerHTML) — no XSS risk.
         const paragraphHost = document.getElementById('now-paragraph');
         if (paragraphHost && Array.isArray(nowData.paragraph)) {
-            paragraphHost.textContent = '';
-            nowData.paragraph.forEach(seg => {
-                if (seg && typeof seg.text === 'string') {
-                    paragraphHost.appendChild(document.createTextNode(seg.text));
-                } else if (seg && seg.link && seg.link.url && seg.link.text) {
-                    const a = document.createElement('a');
-                    a.className = 'now-inline-link';
-                    a.href = seg.link.url;
-                    a.target = '_blank';
-                    a.rel = 'noopener noreferrer';
-                    a.textContent = seg.link.text;
-                    paragraphHost.appendChild(a);
-                }
-            });
+            fillNowParagraph(paragraphHost, nowData.paragraph);
+            renderEarlierNow(paragraphHost.closest('.now-card'));
             return;
         }
 

@@ -2,8 +2,8 @@
   {
     "id": "alcoria",
     "title": "Alcoria",
-    "description": "The company I'm starting with Gabriel near Avignon. We come and see how a company works, tell it where AI can help, then train its teams and build its tools.",
-    "type": "AI CONSULTING & TRAINING",
+    "description": "The company I'm starting with Gabriel near Avignon. We audit the company, then build the custom tools that bring AI into it. We also train the teams to use them.",
+    "type": "AI AUDIT & DEVELOPMENT",
     "url": "https://alcoria.fr",
     "images": [
       "/assets/alcoria-accueil.webp",
@@ -14,7 +14,7 @@
     "tags": [
       "AI",
       "Audit",
-      "Training",
+      "Custom",
       "Avignon"
     ]
   },

@@ -2,8 +2,8 @@
   {
     "id": "alcoria",
     "title": "Alcoria",
-    "description": "La société que je monte avec Gabriel près d'Avignon. On vient voir comment une entreprise travaille, on lui dit où l'IA peut l'aider, puis on forme ses équipes et on fabrique ses outils.",
-    "type": "CONSEIL & FORMATION IA",
+    "description": "La société que je monte avec Gabriel près d'Avignon. On fait un audit de l'entreprise, puis on développe les outils sur mesure qui y font entrer l'IA. On forme aussi les équipes à s'en servir.",
+    "type": "AUDIT & DÉVELOPPEMENT IA",
     "url": "https://alcoria.fr",
     "images": [
       "/assets/alcoria-accueil.webp",
@@ -14,7 +14,7 @@
     "tags": [
       "IA",
       "Audit",
-      "Formation",
+      "Sur mesure",
       "Avignon"
     ]
   },
