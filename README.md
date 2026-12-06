@@ -1,6 +1,6 @@
 # tomandrieu.com
 
-Personal portfolio website with multi-theme support, internationalization, and a Go backend for blog content.
+Personal portfolio website with multi-theme support, internationalization, and a blog served by a Cloudflare Worker.
 
 **Live:** [tomandrieu.com](https://tomandrieu.com)
 
@@ -11,7 +11,7 @@ Personal portfolio website with multi-theme support, internationalization, and a
 - **Responsive Design** - Mobile-first with touch-friendly interactions
 - **Scroll Animations** - GSAP + ScrollTrigger effects
 - **Git Timeline** - Interactive career/project history visualization
-- **Blog System** - Go backend serving Markdown articles
+- **Blog System** - Markdown articles rendered server-side by a Cloudflare Worker
 - **CRO Elements** - Exit modals, floating CTAs, availability badges
 
 ## Quick Start
@@ -29,14 +29,17 @@ php -S localhost:8000
 
 Open [http://localhost:8000](http://localhost:8000)
 
-### Full Stack with Docker
+### Full Site (Worker, blog, API)
+
+Needs Node 20+ and Go 1.24+ (Go renders the Markdown articles at build time).
 
 ```bash
-docker-compose -f docker-compose.local.yml up
+cd cloudflare
+npm install
+npm run build   # dist/ + bundled articles
+npm run dev     # wrangler dev on http://localhost:8787
+npm test        # vitest in the Workers runtime
 ```
-
-- Frontend: [http://localhost:8000](http://localhost:8000)
-- API: [http://localhost:3000](http://localhost:3000)
 
 ## Project Structure
 
@@ -62,16 +65,17 @@ tomandrieu.com/
 │   ├── data/               # Content JSON files (en/fr)
 │   ├── i18n/               # Translation files
 │   └── assets/             # Images, videos
-├── backend/                # Go REST API
-│   ├── main.go
-│   ├── handlers/
+├── cloudflare/             # Cloudflare Worker: static site, blog SSR, API, admin, D1
+│   ├── src/                # Worker code (routing, SSR, API, xeet)
+│   ├── migrations/         # D1 schema
+│   ├── scripts/build.mjs   # Builds dist/ and bundles the articles
+│   └── wrangler.jsonc
+├── backend/                # Go article exporter (Markdown → JSON at build time)
+│   ├── cmd/export-articles/
 │   ├── models/
 │   └── services/
-├── blog/                   # Markdown articles
-│   └── articles/
-├── nginx/                  # Web server config
-├── docker-compose.yml      # Production
-└── docker-compose.local.yml # Local dev
+└── blog/                   # Markdown articles
+    └── articles/
 ```
 
 ## Theme System
@@ -120,51 +124,44 @@ To update content, edit the JSON files - no code changes needed.
 - Base translations: `frontend/i18n/locales/{lang}.json`
 - Theme-specific: `frontend/i18n/themes/{theme}/{lang}.json`
 
-## Backend API
+## Backend (Cloudflare Worker)
 
-Go 1.21 with Chi router.
+Everything runs in one Worker (`cloudflare/`), with D1 (SQLite) for share links, access logs and rate limits.
 
-### Endpoints
+| Host | Path | Description |
+|------|------|-------------|
+| `tomandrieu.com` | `/`, `/things`, `/posts`… | Static site (Workers assets) |
+| `tomandrieu.com` | `/blog/`, `/blog/{slug}/` | Server-rendered blog |
+| `tomandrieu.com` | `/sitemap.xml`, `/robots.txt` | Generated |
+| `api.tomandrieu.com` | `/api/health` | Health check |
+| `api.tomandrieu.com` | `/api/articles`, `/api/articles/{slug}` | Articles (public, password, shared) |
+| `api.tomandrieu.com` | `/api/articles/{slug}/unlock` | Unlock a password article (JWT) |
+| `api.tomandrieu.com` | `/api/xeet/{id}` | Tweet embed data |
+| `api.tomandrieu.com` | `/api/{admin path}/…` | Admin (API key) |
 
-| Method | Path | Description |
-|--------|------|-------------|
-| GET | `/` | Health check |
-| GET | `/articles` | List all blog articles |
-| GET | `/articles/{id}` | Get article by ID |
+Articles are bundled at build time: publishing an article means pushing it to `blog/articles/` and deploying.
 
-### Environment Variables
+### Configuration
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `PORT` | `3000` | Server port |
-| `ARTICLES_DIR` | `./blog/articles` | Markdown articles path |
-| `FRONTEND_URL` | `http://localhost:8000` | CORS allowed origin |
-
-### Running Backend Locally
-
-```bash
-cd backend
-go run main.go
-```
+- Plain variables: `vars` in `cloudflare/wrangler.jsonc`
+- Secrets (`npx wrangler secret put <NAME>`): `JWT_SECRET`, `ADMIN_API_KEY`, `POSTHOG_API_KEY`
+- Article password hashes: `go run backend/tools/generate-hash.go <password>`
 
 ## Deployment
 
-### Production (Docker + Traefik)
+Pushing to `main` deploys through `.github/workflows/deploy-cloudflare.yml` (needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets of the `production` GitHub environment). By hand:
 
 ```bash
-docker-compose up -d
+cd cloudflare
+npm run deploy   # build, apply pending D1 migrations, upload the Worker
 ```
 
-Routes via Traefik:
-- `tomandrieu.com` → Frontend (nginx:4200)
-- `api.tomandrieu.com` → Backend (go:3000)
-
-SSL handled by Let's Encrypt via Traefik.
+DNS for `tomandrieu.com` is on Cloudflare. The Worker owns `tomandrieu.com`, `www` (redirects to the apex) and `api`; the other subdomains and the mail records point to other servers.
 
 ### Environment Config
 
 - Local: `frontend/config.js`
-- Production: Generated from `frontend/config.template.js` via envsubst
+- Production: generated from `frontend/config.template.js` by `cloudflare/scripts/build.mjs`
 
 ## Development Guidelines
 
@@ -243,14 +240,12 @@ When multiple agents work on this project:
 - No build required (Vite available for optimization)
 
 **Backend:**
-- Go 1.21
-- Chi router
-- Markdown processing
+- Cloudflare Workers (TypeScript) + D1
+- Go (goldmark) to render Markdown at build time
 
 **Infrastructure:**
-- Docker + Docker Compose
-- Nginx (static serving)
-- Traefik (reverse proxy, SSL)
+- Cloudflare (DNS, Workers, static assets, SSL)
+- GitHub Actions (deploy on push to `main`)
 
 ## License
 

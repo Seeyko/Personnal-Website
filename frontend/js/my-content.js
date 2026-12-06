@@ -315,7 +315,7 @@
         window.__postsArchive = null;
         const res = await (early || fetch(DATA_URL, { cache: 'no-cache' }));
         // No archive yet (first sync not merged): an empty feed, not an error.
-        // nginx answers a missing file with index.html (200), hence the type check.
+        // The server answers a missing file with index.html (200), hence the type check.
         const isJSON = (res.headers.get('content-type') || '').includes('json');
         if (res.status === 404 || (res.ok && !isJSON)) data = { posts: [] };
         else if (!res.ok) throw new Error(`HTTP ${res.status}`);

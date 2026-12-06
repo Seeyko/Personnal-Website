@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Development server with SPA routing support.
-Mimics nginx's try_files behavior for /blog routes.
+Mimics the production routing (cloudflare/src/index.ts) for /blog routes.
 
 Usage: python dev-server.py [port]
 Default port: 8000

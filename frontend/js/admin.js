@@ -5,7 +5,7 @@
  */
 
 const AdminApp = (() => {
-    // Get the admin secret path from config (injected at Docker build time)
+    // Get the admin secret path from config (injected by cloudflare/scripts/build.mjs)
     // Falls back to extracting from the current page URL
     const configPath = window.APP_CONFIG?.ADMIN_SECRET_PATH;
     const urlPath = window.location.pathname.replace(/^\/|\/$/g, '').split('/')[0];

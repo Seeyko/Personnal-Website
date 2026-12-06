@@ -12,7 +12,7 @@ const ThemeManager = (() => {
     };
 
     const DEFAULT_THEME = 'default';
-    // nginx serves .js and .css as immutable for a year: bump this whenever a
+    // The Worker serves .js and .css as immutable for a year: bump this whenever a
     // theme's JS or CSS changes, or visitors keep the old file (the pages version
     // this script too).
     const ASSET_VERSION = '2026-11-09';
