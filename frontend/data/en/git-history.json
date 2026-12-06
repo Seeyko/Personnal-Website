@@ -1,7 +1,7 @@
 {
   "config": {
     "title": "JOURNEY",
-    "subtitle": "From student to lead",
+    "subtitle": "From student to co-founder",
     "startYear": 2017,
     "endYear": 2027
   },
@@ -185,7 +185,7 @@
       "name": "CBA Informatique",
       "type": "work",
       "startDate": "2024-07",
-      "endDate": "ongoing",
+      "endDate": "2026-11",
       "commits": [
         {
           "hash": "cba2024",
@@ -223,6 +223,34 @@
               "Platform Engineering",
               "LLM & Training",
               "Developer Experience"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "alcoria",
+      "name": "Alcoria",
+      "type": "work",
+      "startDate": "2026-12",
+      "endDate": "ongoing",
+      "commits": [
+        {
+          "hash": "alc2026",
+          "date": "2026-12",
+          "message": "Co-founded Alcoria with Gabriel Desbouis",
+          "author": "Alcoria",
+          "details": {
+            "title": "Co-founder · Managing Director",
+            "markerLabel": "Alcoria",
+            "company": "Alcoria",
+            "location": "Avignon, France",
+            "description": "AI consulting and training for companies in the Vaucluse, Bouches-du-Rhône and Gard. We start with an on-site audit, then we train the teams and build their tools.",
+            "tags": [
+              "Audit",
+              "AI Training",
+              "Custom tools",
+              "Agents"
             ]
           }
         }

@@ -1,10 +1,10 @@
 {
-  "date": "October 2026",
+  "date": "December 2026",
   "headerLabel": "WHERE I'M AT",
   "intro": "",
   "paragraph": [
-    { "text": "Alongside the Lead Front-End role, I've been running a Platform Architect mission at CBA for a few months: the architecture and standards around agentic AI, an internal platform built on " },
-    { "link": { "text": "MnM", "url": "https://github.com/AlphaLuppi/mnm" } },
-    { "text": ", and training around a hundred people on LLMs. That's where I understood where things really get stuck. The biggest blocker isn't technical, it's the fear of getting lost, of not knowing what to do with it. And most teams use AI to go a bit faster on what they were already doing, without rethinking the way they work. That's what I want to spend my time on: helping people understand what AI is, not just put up with it, and dare to rethink everything instead of just speeding up. I think society will have to restructure itself around what AI can bring us, and I want to help make that happen well, with people and not against them." }
+    { "text": "Since December, I've been working full time on " },
+    { "link": { "text": "Alcoria", "url": "https://alcoria.fr" } },
+    { "text": ", the company I'm starting with Gabriel Desbouis near Avignon. I left CBA for it. We always start with an audit. We spend one or two days in the company, watch each team work, then write down what AI can change and in what order. After that we train the teams and, when it's needed, we build the tools. At CBA I trained around a hundred people on LLMs. The biggest blocker wasn't technical. People were afraid of getting lost, and most of them used AI to go a bit faster on what they were already doing. With Alcoria, we want to help companies go further, with their teams and not against them." }
   ]
 }

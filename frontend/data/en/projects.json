@@ -1,5 +1,24 @@
 [
   {
+    "id": "alcoria",
+    "title": "Alcoria",
+    "description": "The company I'm starting with Gabriel near Avignon. We come and see how a company works, tell it where AI can help, then train its teams and build its tools.",
+    "type": "AI CONSULTING & TRAINING",
+    "url": "https://alcoria.fr",
+    "images": [
+      "/assets/alcoria-accueil.webp",
+      "/assets/alcoria-offre.webp",
+      "/assets/alcoria-audit.webp",
+      "/assets/alcoria-formation.webp"
+    ],
+    "tags": [
+      "AI",
+      "Audit",
+      "Training",
+      "Avignon"
+    ]
+  },
+  {
     "id": "ride-my-park",
     "title": "Ride My Park",
     "description": "The spot map. 30K skateparks, street spots, pumptracks. Rebuilt from scratch in 2026: React + Go, coded with AI.",

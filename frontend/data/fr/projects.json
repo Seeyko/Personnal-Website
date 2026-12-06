@@ -1,5 +1,24 @@
 [
   {
+    "id": "alcoria",
+    "title": "Alcoria",
+    "description": "La société que je monte avec Gabriel près d'Avignon. On vient voir comment une entreprise travaille, on lui dit où l'IA peut l'aider, puis on forme ses équipes et on fabrique ses outils.",
+    "type": "CONSEIL & FORMATION IA",
+    "url": "https://alcoria.fr",
+    "images": [
+      "/assets/alcoria-accueil.webp",
+      "/assets/alcoria-offre.webp",
+      "/assets/alcoria-audit.webp",
+      "/assets/alcoria-formation.webp"
+    ],
+    "tags": [
+      "IA",
+      "Audit",
+      "Formation",
+      "Avignon"
+    ]
+  },
+  {
     "id": "ride-my-park",
     "title": "Ride My Park",
     "description": "La carte des spots. 30K skateparks, street spots, pumptracks. En 2026 je l'ai refaite de zéro : React + Go, codée avec l'IA.",

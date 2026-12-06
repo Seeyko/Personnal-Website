@@ -1,7 +1,7 @@
 {
   "config": {
     "title": "PARCOURS",
-    "subtitle": "D'étudiant à Lead",
+    "subtitle": "D'étudiant à cofondateur",
     "startYear": 2017,
     "endYear": 2027
   },
@@ -185,7 +185,7 @@
       "name": "CBA Informatique",
       "type": "work",
       "startDate": "2024-07",
-      "endDate": "ongoing",
+      "endDate": "2026-11",
       "commits": [
         {
           "hash": "cba2024",
@@ -223,6 +223,34 @@
               "Platform Engineering",
               "LLM & Formation",
               "Developer Experience"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "alcoria",
+      "name": "Alcoria",
+      "type": "work",
+      "startDate": "2026-12",
+      "endDate": "ongoing",
+      "commits": [
+        {
+          "hash": "alc2026",
+          "date": "2026-12",
+          "message": "Cofondation d'Alcoria avec Gabriel Desbouis",
+          "author": "Alcoria",
+          "details": {
+            "title": "Cofondateur · Directeur général",
+            "markerLabel": "Alcoria",
+            "company": "Alcoria",
+            "location": "Avignon, France",
+            "description": "Conseil et formation IA pour les entreprises du Vaucluse, des Bouches-du-Rhône et du Gard. On commence par un audit sur place, puis on forme les équipes et on fabrique leurs outils.",
+            "tags": [
+              "Audit",
+              "Formation IA",
+              "Outils sur mesure",
+              "Agents"
             ]
           }
         }
