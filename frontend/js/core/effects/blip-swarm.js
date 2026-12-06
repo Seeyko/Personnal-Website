@@ -1202,6 +1202,8 @@ const BlipSwarm = (() => {
         document.documentElement.classList.add('bs-done');
         setTimeout(() => document.documentElement.classList.remove('bs-intro'), failed ? 0 : 600);
         if (boot.cleanup) boot.cleanup();
+        // Modules held back until the intro is over (Cathode) start now.
+        try { window.dispatchEvent(new Event('blipswarm:done')); } catch (e) { /* old browsers */ }
         const tip = lead && !failed ? { x: lead.x, y: lead.y } : null;
         // Hand the stage to the page pet, on the exact same pixel.
         window.BlipCursor.appear(tip ? tip.x : null, tip ? tip.y : null);
@@ -1226,7 +1228,8 @@ const BlipSwarm = (() => {
         willRun,
         takeOver,
         skip,
-        get running() { return started && !finished; }
+        get running() { return started && !finished; },
+        get finished() { return finished; }
     };
 })();
 

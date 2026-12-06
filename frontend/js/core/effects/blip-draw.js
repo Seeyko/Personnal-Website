@@ -249,8 +249,10 @@ const BlipDraw = (() => {
 
     // Hand the groups we draw back from ScrollEffects' GSAP fade-ins.
     function releaseGsap(el) {
-        if (typeof gsap === 'undefined') return;
         const els = [el, ...el.querySelectorAll(GSAP_REVEALED)].filter(e => e.matches(GSAP_REVEALED));
+        // ScrollEffects' own reveals (Web Animations, no GSAP since 2026-12).
+        if (window.ScrollEffects?.release) els.forEach(e => ScrollEffects.release(e));
+        if (typeof gsap === 'undefined') return;
         els.forEach(e => {
             gsap.getTweensOf(e).forEach(tw => {
                 if (tw.scrollTrigger) tw.scrollTrigger.kill();

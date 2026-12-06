@@ -203,9 +203,12 @@ html.bs-intro #cathode-fx { opacity: 0 !important; visibility: hidden !important
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
+.bs-layer .bs-tag::after { content: attr(data-wh); }
 body[data-theme="terminal"] .bs-layer .bs-tag,
 body[data-theme="blueprint"] .bs-layer .bs-tag,
 body[data-theme="fps"] .bs-layer .bs-tag { color: #0a0a0a; }
+/* Deeper magenta behind the white W×H text (#ff00ff is 3.1:1) */
+body[data-theme="retro90s"] .bs-layer .bs-tag { background: #cc00cc; }
 
 /* Pencil: traced outline, four lines scaled in turn. */
 .bs-layer .bs-ln { position: absolute; left: 0; top: 0; background: var(--bs-accent); will-change: transform; }
@@ -216,7 +219,9 @@ body[data-theme="fps"] .bs-layer .bs-tag { color: #0a0a0a; }
 .bs-layer .bs-bloom {
   width: calc(var(--r, 0px) * 2);
   height: calc(var(--r, 0px) * 2);
-  margin: calc(var(--r, 0px) * -1) 0 0 calc(var(--r, 0px) * -1);
+  /* Centred with `translate`, not a negative margin: a margin moves the box
+     every frame, which counts as a layout shift (CLS) for the whole intro. */
+  translate: calc(var(--r, 0px) * -1) calc(var(--r, 0px) * -1);
   border-radius: 50%;
 }
 .bs-layer .bs-ripple { border: 1.5px solid var(--bs-accent); }
@@ -225,3 +230,8 @@ body[data-theme="fps"] .bs-layer .bs-tag { color: #0a0a0a; }
 .bs-layer .bs-veil { position: absolute; inset: 0; width: 100%; height: 100%; background: #fff; opacity: 0; }
 /* Fusion aura: square ki sparks. */
 .bs-layer .bs-spark { width: 4px; height: 4px; margin: -2px 0 0 -2px; background: var(--bs-accent); opacity: 0; }
+
+/* The swarm draws the blueprint quote itself: skip the theme's delayed fade
+   when the intro runs (the loader gets .bs-on before first paint), so the
+   quote is painted, and counted as LCP, at once. */
+#loading-screen.bs-on ~ #main-content .hero-subtitle.hero-quote { animation: none; opacity: 1; }

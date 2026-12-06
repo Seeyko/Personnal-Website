@@ -5,6 +5,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tom Andrieu · Cofondateur d'Alcoria</title>
   <meta name="description" content="Product builder depuis 8 ans, cofondateur d'Alcoria avec Gabriel Desbouis. On aide les entreprises autour d'Avignon à faire entrer l'IA dans leur travail, de l'audit aux outils sur mesure." />
+  <link rel="canonical" href="https://tomandrieu.com/" />
+  <script>
+    // Theme boot, before any stylesheet: pick the theme the way
+    // theme-manager.js does (?theme=, then the saved one) and start fetching
+    // its stylesheet now. The #theme-css <link> below gets this href, so the
+    // theme styles the very first paint instead of arriving after every
+    // script has run. Keep ?v= in step with ThemeManager's ASSET_VERSION.
+    (function () {
+      var ok = { 'default': 1, terminal: 1, blueprint: 1, retro90s: 1, fps: 1 }, t = null;
+      try { t = new URLSearchParams(location.search).get('theme'); } catch (e) {}
+      if (!t) { try { t = localStorage.getItem('portfolio_theme'); } catch (e) {} }
+      if (!ok[t]) t = 'default';
+      function pre(href, as) {
+        var l = document.createElement('link');
+        l.rel = 'preload'; l.as = as; l.href = href;
+        if (as === 'fetch') l.crossOrigin = 'anonymous';
+        document.head.appendChild(l);
+      }
+      window.__bootTheme = t;
+      pre(window.__bootThemeCss = '/themes/' + t + '/' + t + '.css?v=2026-11-09', 'style');
+      // What the boot fetches once the scripts have run (theme script, UI
+      // strings, page data), requested now instead of one after the other.
+      // The language is picked the way language-manager.js does it.
+      var lang = null;
+      try { lang = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+      if (lang !== 'en' && lang !== 'fr') { try { lang = localStorage.getItem('portfolio_lang'); } catch (e) {} }
+      if (lang !== 'en' && lang !== 'fr') {
+        var ranked = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language];
+        lang = 'fr';
+        for (var i = 0; i < ranked.length; i++) {
+          var c = String(ranked[i] || '').split('-')[0].toLowerCase();
+          if (c === 'en' || c === 'fr') { lang = c; break; }
+        }
+      }
+      pre('/themes/' + t + '/' + t + '.js?v=2026-11-09', 'script');
+      pre('/i18n/locales/' + lang + '.json', 'fetch');
+      pre('/i18n/themes/' + t + '/' + lang + '.json', 'fetch');
+      ['content', 'now', 'projects', 'git-history'].forEach(function (f) { pre('/data/' + lang + '/' + f + '.json', 'fetch'); });
+    })();
+  </script>
 
   <!-- Favicon (swapped per-theme by theme-manager.js). Defaults to the default
        theme's icon so the common case doesn't fetch a second, unused favicon. -->
@@ -32,7 +72,7 @@
   <meta name="twitter:image" content="https://tomandrieu.com/assets/brand/og-image.png?v=2026-11-05d" />
 
   <!-- PostHog Analytics (centralized) -->
-  <script src="/js/analytics.js"></script>
+  <script src="/js/analytics.js" defer></script>
 
   <!-- Base Styles (always loaded) -->
   <link rel="stylesheet" href="/css/base.css?v=2026-12-06" />
@@ -41,10 +81,14 @@
   <link rel="stylesheet" href="/css/cro.css?v=2026-10-15-perf" />
 
   <!-- Timeline Styles -->
-  <link rel="stylesheet" href="/css/timeline.css?v=2026-12-06" />
+  <!-- Below the fold, and GitTimeline only renders once the page is idle:
+       off the render-blocking path. -->
+  <link rel="stylesheet" href="/css/timeline.css?v=2026-12-06" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="/css/timeline.css?v=2026-12-06" /></noscript>
 
   <!-- Site footer ("cd ~" home scene) -->
-  <link rel="stylesheet" href="/css/site-footer.css?v=2026-10-06" />
+  <link rel="stylesheet" href="/css/site-footer.css?v=2026-10-06" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="/css/site-footer.css?v=2026-10-06" /></noscript>
 
   <!-- Theme Switcher UI Styles -->
   <link rel="stylesheet" href="/css/theme-switcher.css" />
@@ -52,14 +96,13 @@
   <!-- Language Switcher UI Styles -->
   <link rel="stylesheet" href="/css/language-switcher.css" />
 
-  <!-- Cathode Guide Styles (on-page CRT mascot guide) -->
-  <link rel="stylesheet" href="/css/cathode-guide.css" />
 
   <!-- Theme CSS (dynamically loaded) -->
-  <link id="theme-css" rel="stylesheet" href="" />
+  <link id="theme-css" rel="stylesheet" href="" blocking="render" />
+  <script>if (window.__bootThemeCss) document.getElementById('theme-css').href = window.__bootThemeCss;</script>
 
   <!-- Blip Cursor (mascot pointer, all themes) -->
-  <link rel="stylesheet" href="/css/blip-cursor.css?v=2026-10-15-perf" />
+  <link rel="stylesheet" href="/css/blip-cursor.css?v=2026-12-06s" />
 
   <!-- Fonts — self-hosted (DM Sans, JetBrains Mono, VT323, Playfair Display,
        Architects Daughter, Roboto Mono). Served locally so the page has no
@@ -68,8 +111,9 @@
 
   <!-- Critical CSS: Prevent FOUC with loading screen -->
   <style id="critical-css">
-    /* Hide content until styles are ready */
-    body.loading #main-content,
+    /* Floating chrome waits for the reveal. #main-content is not hidden: it
+       paints under the opaque loader, so the first paint (and LCP) doesn't
+       wait for every script; the loader / boot intro still unveils it. */
     body.loading .theme-overlay,
     body.loading .custom-cursor,
     body.loading .floating-cta,
@@ -125,7 +169,6 @@
     }
 
     /* Smooth reveal transition */
-    body:not(.loading) #main-content,
     body:not(.loading) .theme-overlay,
     body:not(.loading) .custom-cursor,
     body:not(.loading) .floating-cta,
@@ -149,10 +192,12 @@
   // cream "Loading..." never flashes. Reduced motion keeps the classic loader.
   (function () {
     var bg = { 'default': '#f8f7f4', terminal: '#0a0a0a', blueprint: '#003366', retro90s: '#c0c0c0', fps: '#3a6896' };
-    var t = null;
-    try { t = new URLSearchParams(location.search).get('theme'); } catch (e) {}
-    if (!bg[t]) { try { t = localStorage.getItem('portfolio_theme'); } catch (e) { t = null; } }
-    if (!bg[t]) t = 'default';
+    var t = window.__bootTheme || 'default';
+    // Theme rules are keyed on body[data-theme]: set it before the first paint.
+    document.body.setAttribute('data-theme', t);
+    // Until ThemeInit has run the theme's effects (themes reserve room for
+    // their injected chrome on it).
+    document.body.classList.add('theme-pending');
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var l = document.getElementById('loading-screen');
     l.className = 'bs-on';
@@ -644,58 +689,78 @@
   </footer>
 </main>
 
-<!-- GSAP for animations — self-hosted (no third-party CDN request). -->
-<script src="/assets/vendor/gsap.min.js"></script>
-<script src="/assets/vendor/ScrollTrigger.min.js"></script>
-
 <!-- App Config (must load before other scripts) -->
-<script src="/config.js"></script>
+<script src="/config.js" defer></script>
 
 <!-- Core Modules (new architecture) -->
-<script src="/js/core/utils.js"></script>
-<script src="/js/core/content-loader.js"></script>
-<script src="/js/core/card-renderer.js?v=2026-10-16"></script>
-<script src="/js/core/carousel.js"></script>
-<script src="/js/core/scroll-effects.js?v=2026-10-05"></script>
-<script src="/js/core/effects/cursor-tracker.js"></script>
-<script src="/js/core/effects/header-scroll.js"></script>
-<script src="/js/core/effects/mobile-menu.js"></script>
-<script src="/js/core/effects/konami.js"></script>
-<script src="/js/core/effects/sfx.js?v=2026-10-15"></script>
-<script src="/js/core/effects/blip-cursor.js?v=2026-10-15-perf"></script>
-<script src="/js/core/effects/cursor-sprites.js?v=2026-10-15"></script>
-<script src="/js/core/effects/data-trail.js?v=2026-10-15-perf"></script>
-<script src="/js/core/effects/blip-swarm.js?v=2026-10-15-perf"></script>
-<script src="/js/core/effects/blip-draw.js?v=2026-10-15-perf"></script>
-<script src="/js/core/effects/cathode-guide.js?v=2026-10-15-perf"></script>
+<script src="/js/core/utils.js" defer></script>
+<script src="/js/core/content-loader.js" defer></script>
+<script src="/js/core/card-renderer.js?v=2026-10-16" defer></script>
+<script src="/js/core/carousel.js" defer></script>
+<script src="/js/core/scroll-effects.js?v=2026-12-06p" defer></script>
+<script src="/js/core/effects/cursor-tracker.js" defer></script>
+<script src="/js/core/effects/header-scroll.js" defer></script>
+<script src="/js/core/effects/mobile-menu.js" defer></script>
+<script src="/js/core/effects/konami.js" defer></script>
+<script src="/js/core/effects/sfx.js?v=2026-10-15" defer></script>
+<script src="/js/core/effects/blip-cursor.js?v=2026-10-15-perf" defer></script>
+<script src="/js/core/effects/cursor-sprites.js?v=2026-10-15" defer></script>
+<script src="/js/core/effects/data-trail.js?v=2026-12-06" defer></script>
+<script src="/js/core/effects/blip-swarm.js?v=2026-12-06p" defer></script>
+<script src="/js/core/effects/blip-draw.js?v=2026-12-06p" defer></script>
 <script>
-  document.readyState === 'loading'
-    ? document.addEventListener('DOMContentLoaded', CathodeGuide.init)
-    : CathodeGuide.init();
+  // Cathode (the CRT guide) is a big animated SVG with its own 80 KB
+  // stylesheet, and she only walks in once the boot intro is over: fetch
+  // and start her then (or once the page is idle when there's no intro),
+  // so she stays off the first paint and the boot's main thread.
+  (function () {
+    var started = false;
+    function load() {
+      if (started) return;
+      started = true;
+      var css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = '/css/cathode-guide.css?v=2026-12-06p';
+      var cssReady = new Promise(function (done) { css.onload = css.onerror = done; });
+      var js = document.createElement('script');
+      js.src = '/js/core/effects/cathode-guide.js?v=2026-10-15-perf';
+      js.onload = function () { cssReady.then(function () { window.CathodeGuide && CathodeGuide.init(); }); };
+      document.head.appendChild(css);
+      document.body.appendChild(js);
+    }
+    function idle() { (window.requestIdleCallback || function (f) { setTimeout(f, 200); })(load, { timeout: 3000 }); }
+    function afterLoad() { document.readyState === 'complete' ? idle() : window.addEventListener('load', idle, { once: true }); }
+    window.addEventListener('blipswarm:done', load, { once: true });
+    document.addEventListener('DOMContentLoaded', function () {
+      // No intro (reduced motion, repeat without loader...): after load.
+      if (!(window.BlipSwarm && BlipSwarm.willRun) || BlipSwarm.finished) afterLoad();
+      // Safety net if the intro never reports back.
+      setTimeout(load, 15000);
+    });
+  })();
 </script>
-<script src="/js/core/theme-init.js?v=2026-10-05"></script>
+<script src="/js/core/theme-init.js?v=2026-12-06r" defer></script>
 
 <!-- Git Timeline -->
-<script src="/js/git-timeline.js?v=2026-12-06"></script>
+<script src="/js/git-timeline.js?v=2026-12-06" defer></script>
 
 <!-- i18n / Language Manager -->
-<script src="/i18n/language-manager.js?v=2026-10-05"></script>
+<script src="/i18n/language-manager.js?v=2026-10-05" defer></script>
 
 <!-- Theme Manager (loads before language-switcher for correct order) -->
-<script src="/js/theme-manager.js?v=2026-11-09"></script>
+<script src="/js/theme-manager.js?v=2026-12-06r" defer></script>
 
 <!-- Language Switcher UI -->
-<script src="/i18n/language-switcher.js?v=2026-10-05"></script>
+<script src="/i18n/language-switcher.js?v=2026-10-05" defer></script>
 
 <!-- CRO Scripts (conversion optimization) -->
-<script src="/js/cro.js?v=2026-10-15-perf"></script>
+<script src="/js/cro.js?v=2026-10-15-perf" defer></script>
 
 <!-- Site footer: clock, copy e-mail, WebGL home scene (its still loads only near the footer).
      ?v= : .js is cached as immutable for a year, bump it when the file changes. -->
-<script src="/js/components/site-footer.js?v=2026-12-06"></script>
+<script src="/js/components/site-footer.js?v=2026-12-06" defer></script>
 
-<!-- Theme JS (dynamically loaded) -->
-<script id="theme-js" src=""></script>
+<!-- Theme JS: appended by theme-manager.js -->
 
 <!-- Interactive 3D heart: lazy-loaded only when it nears the viewport.
      Three.js and the heart module are NOT fetched until then, so this has
@@ -711,12 +776,27 @@
           .catch((err) => console.error('Heart load failed', err));
       }
     }, { rootMargin: '300px 0px' });
-    io.observe(section);
+    // Watch only once the page is revealed: behind the loader the projects
+    // and timeline aren't rendered yet, the page is short and the heart can
+    // look "near" the viewport (it would pull Three.js into the first load).
+    const watch = () => io.observe(section);
+    if (document.body.classList.contains('loading')) {
+      const mo = new MutationObserver(() => {
+        if (document.body.classList.contains('loading')) return;
+        mo.disconnect();
+        watch();
+      });
+      mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    } else {
+      watch();
+    }
   }
 </script>
 <script>
-  if (window.BlipCursor) BlipCursor.init();
-  if (window.BlipDraw) BlipDraw.init();
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.BlipCursor) BlipCursor.init();
+    if (window.BlipDraw) BlipDraw.init();
+  });
 </script>
 </body>
 </html>

@@ -47,7 +47,10 @@ const ThemeManager = (() => {
         const link = document.getElementById('theme-css');
         if (!link) throw new Error('Theme CSS link not found');
         const href = `${theme.css}?v=${ASSET_VERSION}`;
-        if (link.getAttribute('href') === href) return;
+        // The inline boot script in <head> already pointed the link at this
+        // theme before the first paint: don't fetch it a second time.
+        const current = link.getAttribute('href') || '';
+        if (current === href || current.split('?')[0] === theme.css) return;
         return new Promise((res, rej) => { link.onload = res; link.onerror = rej; link.href = href; });
     }
 
@@ -63,7 +66,9 @@ const ThemeManager = (() => {
         document.getElementById('theme-js')?.remove();
         const script = document.createElement('script');
         script.id = 'theme-js';
-        script.src = theme.js + (window.location.hostname === 'localhost' ? `?v=${Date.now()}` : `?v=${ASSET_VERSION}`);
+        // Same URL as the <link rel=preload> the pages' boot script adds, so
+        // the preloaded file is reused (dev-server.py sends no-cache anyway).
+        script.src = `${theme.js}?v=${ASSET_VERSION}`;
         return new Promise((res, rej) => { script.onload = res; script.onerror = rej; document.body.appendChild(script); });
     }
 
@@ -82,6 +87,7 @@ const ThemeManager = (() => {
             console.error('Failed to load theme:', e);
             // The theme JS never ran, so ThemeInit will never signal readiness —
             // dismiss the loader here so a failed theme doesn't hang on the spinner.
+            document.body.classList.remove('theme-pending');
             hideLoading();
         }
 
@@ -185,7 +191,11 @@ const ThemeManager = (() => {
         // Safety net only: if the theme never reports readiness (broken JS, a
         // theme that doesn't use ThemeInit), dismiss the loader anyway. Cleared
         // by hideLoading() the moment the real ready signal arrives.
-        loadingFallback = setTimeout(() => { console.warn('[THEME] Loading fallback'); hideLoading(); }, 6000);
+        loadingFallback = setTimeout(() => {
+            console.warn('[THEME] Loading fallback');
+            document.body.classList.remove('theme-pending');
+            hideLoading();
+        }, 6000);
         const themeId = THEMES[getFromURL() || getSaved()] ? (getFromURL() || getSaved()) : DEFAULT_THEME;
         apply(themeId);
         createSwitcher();
@@ -194,8 +204,11 @@ const ThemeManager = (() => {
     return { init, switchTheme, hideLoading, getCurrentThemeId: () => currentThemeId || getSaved() };
 })();
 
-document.readyState === 'loading'
-    ? document.addEventListener('DOMContentLoaded', ThemeManager.init)
-    : ThemeManager.init();
+// Pages load this file with `defer`: it runs while readyState is already
+// 'interactive' but before the deferred scripts after it (language switcher,
+// CRO, footer). Wait for DOMContentLoaded so they're all defined first.
+document.readyState === 'complete'
+    ? ThemeManager.init()
+    : document.addEventListener('DOMContentLoaded', ThemeManager.init);
 
 window.ThemeManager = ThemeManager;

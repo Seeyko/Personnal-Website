@@ -252,7 +252,8 @@ const DataTrail = (() => {
             area.style.webkitClipPath = clip;
             if (tag) {
                 tag.style.transform = at(box.l + W, box.t + H + 5) + ' translateX(-100%)';
-                tag.textContent = Math.round(W) + ' × ' + Math.round(H);
+                // Drawn by .bs-tag::after: decorative, so contrast checks skip it mid-fade.
+                tag.dataset.wh = Math.round(W) + ' × ' + Math.round(H);
             }
         }
         return { el, set };

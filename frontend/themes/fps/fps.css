@@ -124,7 +124,12 @@ body.fps-at-footer #fps-scene .fps-layer { opacity: 0; }
 body[data-theme="fps"] #main-content { position: relative; z-index: 46; }
 /* Room for the fixed rail (left) and the HUD bar (bottom). Gated on .fps-hud:
    the page stays centered until fps.js has injected that chrome. */
-body[data-theme="fps"].fps-hud main#main-content { padding-left: 64px; padding-bottom: 56px; }
+/* Also while the theme script hasn't run yet (.theme-pending, set by the
+   pages' boot script, cleared by ThemeInit once the theme effects are in):
+   the page paints under its loader, and reserving the room up front keeps
+   fps.js's chrome from shifting it (CLS). */
+body[data-theme="fps"].fps-hud main#main-content,
+body[data-theme="fps"].theme-pending main#main-content { padding-left: 64px; padding-bottom: 56px; }
 
 /* ───────── density: tight CS-menu rhythm ───────── */
 body[data-theme="fps"] {
@@ -147,7 +152,16 @@ body[data-theme="fps"] .header {
   box-shadow: 0 10px 24px -12px rgba(30,18,4,.6);
   min-height: 48px;
 }
-body[data-theme="fps"].fps-hud .header { top: 22px; }
+body[data-theme="fps"].fps-hud .header,
+body[data-theme="fps"].theme-pending .header { top: 22px; }
+/* Same idea for the NEWS bar + eyebrow fps.js puts on top of the hero: hold
+   their height (40.6 + 16 + 23.5 + 5.6 px) until they're in. */
+body[data-theme="fps"].theme-pending .hero-content:not(:has(.fps-eyebrow)) { padding-top: 85.7px; }
+/* On wide screens the Now plate sits in the first screen too: hold roughly
+   its rendered height until content-loader.js has filled it in. */
+@media (min-width: 1200px) {
+  body[data-theme="fps"].theme-pending .now:has(.now-paragraph-loading) { min-height: 610px; }
+}
 body[data-theme="fps"] .header-brand { padding-left: 1.2rem; }
 body[data-theme="fps"] .brand-name {
   font-family: var(--disp); font-weight: 700; font-size: 1.35rem; letter-spacing: .06em;
@@ -334,7 +348,8 @@ body[data-theme="fps"] .hero-content .social-proof { display: none; }
 /* The kill feed rides in the gap between the header and the first plate
    (it used to straddle the plate's top edge): plate + side column drop 8px. */
 @media (min-width: 1200px) {
-  body[data-theme="fps"].fps-hud .hero { padding-top: 104px; }
+  body[data-theme="fps"].fps-hud .hero,
+  body[data-theme="fps"].theme-pending .hero { padding-top: 104px; }
 }
 
 /* Primary CTA = the green ACCEPT button of a found match; ghost = menu button. */
@@ -522,7 +537,8 @@ body[data-theme="fps"] #fps-side .fps-friend-st.idle { background: var(--gold); 
 /* Wide screens get the column; short ones drop the friends list first. */
 @media (min-width: 1200px) {
   #fps-side { display: flex; }
-  body[data-theme="fps"].fps-hud main#main-content { padding-right: 320px; }
+  body[data-theme="fps"].fps-hud main#main-content,
+  body[data-theme="fps"].theme-pending main#main-content { padding-right: 320px; }
 }
 @media (min-width: 1200px) and (max-height: 760px) {
   #fps-side .fps-friends { display: none; }
@@ -807,7 +823,7 @@ body[data-theme="fps"] {
 body[data-theme="fps"] .git-timeline-overlay.fixed-corner { left: 2rem; }
 body[data-theme="fps"] .git-timeline-overlay .overlay-content { max-height: min(370px, 52vh); overflow-y: auto; }
 body[data-theme="fps"] .overlay-hash:empty { display: none; }
-body[data-theme="fps"] .git-now-marker span { background: var(--red); box-shadow: 0 2px 10px rgba(232, 71, 60, .4); }
+body[data-theme="fps"] .git-now-marker span { background: #d63a30; box-shadow: 0 2px 10px rgba(232, 71, 60, .4); } /* darker than --red: white text AA */
 body[data-theme="fps"] .git-commit-work:hover { box-shadow: 0 4px 16px rgba(232, 163, 61, .3); }
 body[data-theme="fps"] .git-commit-project:hover { box-shadow: 0 4px 16px rgba(163, 214, 96, .3); }
 body[data-theme="fps"] .git-commit-education:hover { box-shadow: 0 4px 16px rgba(111, 159, 216, .3); }
@@ -897,7 +913,8 @@ body[data-theme="fps"] #cathode-guide .cg-bar b { font-family: var(--disp); font
 /* ───────── responsive: rail → bottom bar, no side column ───────── */
 @media (max-width: 899px) {
   /* 112px clears the bottom rail + HUD bar with breathing room. */
-  body[data-theme="fps"].fps-hud main#main-content { padding-left: 0; padding-right: 0; padding-bottom: 112px; }
+  body[data-theme="fps"].fps-hud main#main-content,
+  body[data-theme="fps"].theme-pending main#main-content { padding-left: 0; padding-right: 0; padding-bottom: 112px; }
   body[data-theme="fps"] .hero { padding-top: 92px; }
   /* Rail full-bleed + opaque, hugging the 29px HUD bar. */
   #fps-rail {
