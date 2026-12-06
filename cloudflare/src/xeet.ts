@@ -42,7 +42,8 @@ export async function getXeet(env: Env, ctx: ExecutionContext, id: string, cache
     let body = '';
     try {
       const res = await fetch(`${base}/tweet-result?id=${id}&lang=en&token=${xeetToken(id)}`, {
-        headers: { Accept: 'application/json' },
+        // X answers 400 to requests without a User-Agent (Workers send none by default).
+        headers: { Accept: 'application/json', 'User-Agent': 'Mozilla/5.0 (compatible; tomandrieu.com)' },
         signal: AbortSignal.timeout(8000),
       });
       status = res.status;
