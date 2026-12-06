@@ -6,6 +6,11 @@
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
   "preview_urls": false,
+  "routes": [
+    { "pattern": "tomandrieu.com", "custom_domain": true },
+    { "pattern": "www.tomandrieu.com", "custom_domain": true },
+    { "pattern": "api.tomandrieu.com", "custom_domain": true }
+  ],
   "observability": { "enabled": true },
   "assets": {
     "directory": "./dist",
@@ -31,5 +36,4 @@
     "POSTHOG_HOST": "https://eu.i.posthog.com"
   }
   // Secrets (wrangler secret put): JWT_SECRET, ADMIN_API_KEY, POSTHOG_API_KEY
-  // Custom domains (tomandrieu.com, www, api) are added once the zone is on Cloudflare.
 }
