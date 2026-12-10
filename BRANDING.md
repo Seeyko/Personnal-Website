@@ -99,6 +99,7 @@ Le curseur du prompt `tom@dev:~$` a ouvert les yeux : **Blip** est la mascotte d
 | **Cathode** (compagnon) | `frontend/assets/brand/cathode.svg` + `cathode-{blueprint,retro90s,default}.svg` | Theme switcher, loading screen, illustrations, easter eggs — jamais en logo/avatar (territoire de Blip) |
 | **Heartbit** (sceau émotionnel) | `frontend/assets/brand/heartbit.svg` | Footer « Built with heart », fin d'articles, stickers — le cœur pixel du site avec un bit-curseur vert qui clignote à la place du pixel manquant : jamais fini, toujours en build |
 | Favicons thémés (tête de Blip) | `frontend/assets/brand/favicon-{theme}.svg` | Onglet, swap à chaud par theme-manager |
+| Favicon de repli + icône iOS (Blip) | `frontend/favicon.ico` (16/32/48), `frontend/assets/brand/apple-touch-icon.png` (180) | Navigateurs sans SVG, écran d'accueil iOS. Toute page HTML (y compris le blog SSR) déclare les trois `<link>` |
 | Avatar réseaux | `frontend/assets/brand/avatar-512.png` | GitHub, LinkedIn, email — LE MÊME partout |
 | og:image (tagline + Blip en skate) | `frontend/assets/brand/og-image.png` | Balises og:/twitter: du site |
 | Registre sobre : T▮, monogramme TA, roue, poinçon | `frontend/assets/brand/mark*.svg`, `monogram-ta.svg`, `roue-*.svg`, `poincon.svg` | CV, propales, contextes corporate où la mascotte serait déplacée — même ADN (curseur bloc, baseline, pixel) |
