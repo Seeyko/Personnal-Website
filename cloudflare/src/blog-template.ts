@@ -7,7 +7,7 @@ export function renderBlogTemplate(d: TemplateData): string {
   let o = '';
   o += "<!DOCTYPE html>\r\n<html lang=\"";
   o += esc(d.Lang);
-  o += "\">\r\n<head>\r\n  <meta charset=\"UTF-8\" />\r\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\r\n  <link id=\"favicon\" rel=\"icon\" type=\"image/svg+xml\" href=\"/assets/brand/favicon-default.svg\" />\r\n  <link rel=\"alternate icon\" href=\"/favicon.ico\" sizes=\"16x16 32x32 48x48\" />\r\n  <link rel=\"apple-touch-icon\" href=\"/assets/brand/apple-touch-icon.png\" />\r\n\r\n  \r\n  <link rel=\"canonical\" href=\"";
+  o += "\">\r\n<head>\r\n  <meta charset=\"UTF-8\" />\r\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\r\n  <link id=\"favicon\" rel=\"icon\" type=\"image/svg+xml\" href=\"/assets/brand/favicon-default.svg\" />\r\n  <link rel=\"alternate icon\" href=\"/favicon.ico?v=2026-12-10\" sizes=\"16x16 32x32 48x48\" />\r\n  <link rel=\"apple-touch-icon\" href=\"/assets/brand/apple-touch-icon.png\" />\r\n\r\n  \r\n  <link rel=\"canonical\" href=\"";
   o += esc(d.CanonicalURL);
   o += "\" />\r\n  <link rel=\"alternate\" hreflang=\"";
   o += esc(d.Lang);
