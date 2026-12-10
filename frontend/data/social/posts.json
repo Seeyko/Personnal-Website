@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T07:45:34Z",
+  "updated": "2026-12-10T07:44:11Z",
   "accounts": {
     "x": {
       "handle": "TomAndrieu96707",
@@ -7,6 +7,24 @@
     }
   },
   "posts": [
+    {
+      "id": "x:2130786848372887761",
+      "platform": "x",
+      "kind": "quote",
+      "url": "https://x.com/TomAndrieu96707/status/2130786848372887761",
+      "text": "Allez les harnais ça dégage https://t.co/gGp1S82sJA https://t.co/hP8QuaH8sP",
+      "lang": "fr",
+      "publishedAt": "2026-12-09T22:09:07.000Z",
+      "hasMedia": true,
+      "hasLink": false,
+      "metrics": {
+        "views": 4,
+        "likes": 1,
+        "replies": 0,
+        "reposts": 0,
+        "bookmarks": 0
+      }
+    },
     {
       "id": "x:2129638539860259150",
       "platform": "x",
@@ -18,7 +36,7 @@
       "hasMedia": false,
       "hasLink": false,
       "metrics": {
-        "views": 1065,
+        "views": 1255,
         "likes": 3,
         "replies": 1,
         "reposts": 0,
@@ -39,7 +57,7 @@
       "hasMedia": false,
       "hasLink": false,
       "metrics": {
-        "views": 10,
+        "views": 12,
         "likes": 1,
         "replies": 0,
         "reposts": 0,
@@ -60,7 +78,7 @@
       "hasMedia": false,
       "hasLink": false,
       "metrics": {
-        "views": 118,
+        "views": 146,
         "likes": 1,
         "replies": 2,
         "reposts": 0,
@@ -81,7 +99,7 @@
       "hasMedia": false,
       "hasLink": false,
       "metrics": {
-        "views": 11,
+        "views": 18,
         "likes": 0,
         "replies": 0,
         "reposts": 0,
@@ -102,7 +120,7 @@
       "hasMedia": false,
       "hasLink": true,
       "metrics": {
-        "views": 64,
+        "views": 68,
         "likes": 1,
         "replies": 0,
         "reposts": 0,
@@ -235,7 +253,7 @@
       "hasMedia": false,
       "hasLink": false,
       "metrics": {
-        "views": 11,
+        "views": 13,
         "likes": 1,
         "replies": 1,
         "reposts": 0,
@@ -258,7 +276,7 @@
       "hasMedia": true,
       "hasLink": false,
       "metrics": {
-        "views": 17,
+        "views": 20,
         "likes": 1,
         "replies": 1,
         "reposts": 0,
