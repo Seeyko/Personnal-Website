@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T07:44:45Z",
+  "updated": "2026-12-10T07:44:11Z",
   "accounts": {
     "x": {
       "handle": "TomAndrieu96707",
@@ -7,6 +7,287 @@
     }
   },
   "posts": [
+    {
+      "id": "x:2130786848372887761",
+      "platform": "x",
+      "kind": "quote",
+      "url": "https://x.com/TomAndrieu96707/status/2130786848372887761",
+      "text": "Allez les harnais ça dégage https://t.co/gGp1S82sJA https://t.co/hP8QuaH8sP",
+      "lang": "fr",
+      "publishedAt": "2026-12-09T22:09:07.000Z",
+      "hasMedia": true,
+      "hasLink": false,
+      "metrics": {
+        "views": 4,
+        "likes": 1,
+        "replies": 0,
+        "reposts": 0,
+        "bookmarks": 0
+      }
+    },
+    {
+      "id": "x:2129638539860259150",
+      "platform": "x",
+      "kind": "reply",
+      "url": "https://x.com/TomAndrieu96707/status/2129638539860259150",
+      "text": "@ckikemort ça va juste faire un tri avec tout ce qui faisais de la merde et le vendais pas cher (ou cher en arnaquant...)\nEt ça va forcément baisser les prix pour certains mais moi perso je vais vendre des choses bcp + quali et complète et je vais juste changer de client",
+      "lang": "fr",
+      "publishedAt": "2026-12-06T18:06:09.000Z",
+      "hasMedia": false,
+      "hasLink": false,
+      "metrics": {
+        "views": 1255,
+        "likes": 3,
+        "replies": 1,
+        "reposts": 0,
+        "bookmarks": 0
+      },
+      "inReplyTo": [
+        "ckikemort"
+      ]
+    },
+    {
+      "id": "x:2129637646993633385",
+      "platform": "x",
+      "kind": "reply",
+      "url": "https://x.com/TomAndrieu96707/status/2129637646993633385",
+      "text": "@julesprv_ mais j'apprécie l'initiative, si c'était mieux présenter, banger",
+      "lang": "fr",
+      "publishedAt": "2026-12-06T18:02:36.000Z",
+      "hasMedia": false,
+      "hasLink": false,
+      "metrics": {
+        "views": 12,
+        "likes": 1,
+        "replies": 0,
+        "reposts": 0,
+        "bookmarks": 0
+      },
+      "inReplyTo": [
+        "julesprv_"
+      ]
+    },
+    {
+      "id": "x:2129637592471892263",
+      "platform": "x",
+      "kind": "reply",
+      "url": "https://x.com/TomAndrieu96707/status/2129637592471892263",
+      "text": "@julesprv_ imbitable, beaucoup trop de texte et d'infos à l'écran + les graphs sont complexes à comprendre. Tu peux faire un truc précis et complet sans pour autant que ce soit illisible (ou alors cache les trucs ultra précis + loin dans la page)",
+      "lang": "fr",
+      "publishedAt": "2026-12-06T18:02:23.000Z",
+      "hasMedia": false,
+      "hasLink": false,
+      "metrics": {
+        "views": 146,
+        "likes": 1,
+        "replies": 2,
+        "reposts": 0,
+        "bookmarks": 0
+      },
+      "inReplyTo": [
+        "julesprv_"
+      ]
+    },
+    {
+      "id": "x:2129637188619112651",
+      "platform": "x",
+      "kind": "reply",
+      "url": "https://x.com/TomAndrieu96707/status/2129637188619112651",
+      "text": "@tibo_maker Lets gooo, i just left my job and cofounded a company to go all in !\ni dont think its only about implementing AI to run their biz. Their biz, jobs and world are about to be turned upside down. We have to think it through with them, or AI ends up as just a way to produce more.",
+      "lang": "en",
+      "publishedAt": "2026-12-06T18:00:47.000Z",
+      "hasMedia": false,
+      "hasLink": false,
+      "metrics": {
+        "views": 18,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "bookmarks": 0
+      },
+      "inReplyTo": [
+        "tibo_maker"
+      ]
+    },
+    {
+      "id": "x:2129505312671698989",
+      "platform": "x",
+      "kind": "post",
+      "url": "https://x.com/TomAndrieu96707/status/2129505312671698989",
+      "text": "Je viens de capter on pouvais mettre de l’SVG pour animer notre page GitHub. Et opus ou fable sont tellement bons la dessus:\nhttps://t.co/CwH3n6OBAt",
+      "lang": "fr",
+      "publishedAt": "2026-12-06T09:16:45.000Z",
+      "hasMedia": false,
+      "hasLink": true,
+      "metrics": {
+        "views": 68,
+        "likes": 1,
+        "replies": 0,
+        "reposts": 0,
+        "bookmarks": 0
+      }
+    },
+    {
+      "id": "x:2129029352088064356",
+      "platform": "x",
+      "kind": "thread",
+      "url": "https://x.com/TomAndrieu96707/status/2129029352088064356",
+      "text": "J'ai hâte le futur (dans 1 an mdr) ou ce genre de modèles tournerons en local sur nos tels ça va vraiment être une époque formidale",
+      "lang": "fr",
+      "publishedAt": "2026-12-05T01:45:27.000Z",
+      "hasMedia": false,
+      "hasLink": false,
+      "metrics": {
+        "views": 0,
+        "likes": 0,
+        "replies": 0,
+        "reposts": 0,
+        "bookmarks": 0
+      },
+      "thread": {
+        "id": "x:2129029337739669781",
+        "index": 7,
+        "total": 7
+      }
+    },
+    {
+      "id": "x:2129029350431535348",
+      "platform": "x",
+      "kind": "thread",
+      "url": "https://x.com/TomAndrieu96707/status/2129029350431535348",
+      "text": "J'ai essayé plusieurs modèles mais franchement le seul qui tenais la route c'était GPT Live, c'est la seule catégorie de modèle qui m'a vraiment fait sentir un vrai switch qui me fait sentir dans le futur et ou j'me dis pas \"mouais bof c'est lent ou ça lag\".",
+      "lang": "fr",
+      "publishedAt": "2026-12-05T01:45:27.000Z",
+      "hasMedia": false,
+      "hasLink": false,
+      "metrics": {
+        "views": 3,
+        "likes": 0,
+        "replies": 1,
+        "reposts": 0,
+        "bookmarks": 0
+      },
+      "thread": {
+        "id": "x:2129029337739669781",
+        "index": 6,
+        "total": 7
+      }
+    },
+    {
+      "id": "x:2129029347898216600",
+      "platform": "x",
+      "kind": "thread",
+      "url": "https://x.com/TomAndrieu96707/status/2129029347898216600",
+      "text": "1. C'est chiant de tenir le téléphone\n2. Faudrait un truc qui me dicte les courses\n3. Comment il saurait ou je suis pour me dire au bon moment ?\n4. Comment il saurait que j'ai saisi un item ?\n5. Bah juste il faut dialoguer avec l'agent en direct.",
+      "lang": "fr",
+      "publishedAt": "2026-12-05T01:45:26.000Z",
+      "hasMedia": false,
+      "hasLink": false,
+      "metrics": {
+        "views": 0,
+        "likes": 0,
+        "replies": 1,
+        "reposts": 0,
+        "bookmarks": 0
+      },
+      "thread": {
+        "id": "x:2129029337739669781",
+        "index": 5,
+        "total": 7
+      }
+    },
+    {
+      "id": "x:2129029345419387171",
+      "platform": "x",
+      "kind": "thread",
+      "url": "https://x.com/TomAndrieu96707/status/2129029345419387171",
+      "text": "Donc au début, une simple todo liste a cocher avec une UX sympa, utilisable a une main avec quelque raccourci etc... Mais c'était tjrs chiant. Ma reflexion a été:",
+      "lang": "fr",
+      "publishedAt": "2026-12-05T01:45:26.000Z",
+      "hasMedia": false,
+      "hasLink": false,
+      "metrics": {
+        "views": 0,
+        "likes": 0,
+        "replies": 1,
+        "reposts": 0,
+        "bookmarks": 0
+      },
+      "thread": {
+        "id": "x:2129029337739669781",
+        "index": 4,
+        "total": 7
+      }
+    },
+    {
+      "id": "x:2129029342952931773",
+      "platform": "x",
+      "kind": "thread",
+      "url": "https://x.com/TomAndrieu96707/status/2129029342952931773",
+      "text": "Je cherchais l'interface la + simple pour y réfléchir le moins possible et faciliter le moment ou je suis au magasin et que je passe dans les rayons (oui le drive existe mais j'aime pas).\nMa compagne n'étant pas tjrs disponible au tél pour me dire quoi prendre mdr",
+      "lang": "fr",
+      "publishedAt": "2026-12-05T01:45:25.000Z",
+      "hasMedia": false,
+      "hasLink": false,
+      "metrics": {
+        "views": 7,
+        "likes": 1,
+        "replies": 1,
+        "reposts": 0,
+        "bookmarks": 0
+      },
+      "thread": {
+        "id": "x:2129029337739669781",
+        "index": 3,
+        "total": 7
+      }
+    },
+    {
+      "id": "x:2129029341170512064",
+      "platform": "x",
+      "kind": "thread",
+      "url": "https://x.com/TomAndrieu96707/status/2129029341170512064",
+      "text": "Cela fait plusieurs semaines que je crée des apps qui servent simplement \"d'interfaces\" à un système agentique pour faciliter la gestion de notre maison.\nIci une simple liste de courses remplissable par photo/vocal etc... par ma compagne ou moi quand on pense à un truc",
+      "lang": "fr",
+      "publishedAt": "2026-12-05T01:45:25.000Z",
+      "hasMedia": false,
+      "hasLink": false,
+      "metrics": {
+        "views": 13,
+        "likes": 1,
+        "replies": 1,
+        "reposts": 0,
+        "bookmarks": 0
+      },
+      "thread": {
+        "id": "x:2129029337739669781",
+        "index": 2,
+        "total": 7
+      }
+    },
+    {
+      "id": "x:2129029337739669781",
+      "platform": "x",
+      "kind": "quote",
+      "url": "https://x.com/TomAndrieu96707/status/2129029337739669781",
+      "text": "Ok je pense que j'ai trouvé l'UX parfaite pour une app de liste de courses. https://t.co/YbBz8YIv0b",
+      "lang": "fr",
+      "publishedAt": "2026-12-05T01:45:24.000Z",
+      "hasMedia": true,
+      "hasLink": false,
+      "metrics": {
+        "views": 20,
+        "likes": 1,
+        "replies": 1,
+        "reposts": 0,
+        "bookmarks": 0
+      },
+      "thread": {
+        "id": "x:2129029337739669781",
+        "index": 1,
+        "total": 7
+      }
+    },
     {
       "id": "x:2126708903002116221",
       "platform": "x",
